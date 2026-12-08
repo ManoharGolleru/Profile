@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Manohar Golleru. PhD candidate in Human Factors & Ergonomics at University at Buffalo. Research on human-machine interaction, AAC, and assistive AI.">
+  <meta name="description" content="Manohar Golleru. Human factors and HCI portfolio spanning assistive AI, clinical research, wearable measurement, and immersive human–robot interaction.">
   <meta name="author" content="Manohar Golleru">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Manohar Golleru | Human Factors Researcher">
-  <meta property="og:description" content="PhD candidate researching human-machine interaction, AAC, and assistive AI.">
+  <meta property="og:description" content="Selected work in accessibility, clinical human factors, applied AI, and immersive human–robot interaction.">
   <meta property="og:type" content="website">
 
   <title>Manohar Golleru | Human Factors Researcher</title>
@@ -398,6 +398,8 @@
     html[data-theme="parchment"] .text-red-400,
     html[data-theme="sand"] .text-red-400,
     html[data-theme="oxford"] .text-red-400 { color: #b91c1c !important; }
+
+    .work-case { scroll-margin-top: 5rem; }
 
     /* Snow flake color on light themes */
     html[data-theme="paper"] .snowflake,
@@ -1150,7 +1152,7 @@
       <a href="#about" class="nav-item active" data-target="about"><i class="fas fa-user w-6 text-center mr-2" aria-hidden="true"></i>About</a>
       <a href="#education" class="nav-item" data-target="education"><i class="fas fa-graduation-cap w-6 text-center mr-2" aria-hidden="true"></i>Education</a>
       <a href="#experience" class="nav-item" data-target="experience"><i class="fas fa-briefcase w-6 text-center mr-2" aria-hidden="true"></i>Experience</a>
-      <a href="#projects" class="nav-item" data-target="projects"><i class="fas fa-laptop-code w-6 text-center mr-2" aria-hidden="true"></i>Projects</a>
+      <a href="#projects" class="nav-item" data-target="projects"><i class="fas fa-laptop-code w-6 text-center mr-2" aria-hidden="true"></i>Selected work</a>
       <a href="#publications" class="nav-item" data-target="publications"><i class="fas fa-book-open w-6 text-center mr-2" aria-hidden="true"></i>Research</a>
       <a href="#skills" class="nav-item" data-target="skills"><i class="fas fa-layer-group w-6 text-center mr-2" aria-hidden="true"></i>Skills</a>
       <a href="#contact" class="nav-item" data-target="contact"><i class="fas fa-paper-plane w-6 text-center mr-2" aria-hidden="true"></i>Contact</a>
@@ -1192,7 +1194,7 @@
        <a href="#about"        class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About</a>
        <a href="#education"    class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Education</a>
        <a href="#experience"   class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Experience</a>
-       <a href="#projects"     class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Projects</a>
+       <a href="#projects"     class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Selected work</a>
        <a href="#publications" class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Research</a>
        <a href="#skills"       class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Skills</a>
        <a href="#contact"      class="block text-xl font-medium border-b border-border py-3 text-textMain" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
@@ -1203,64 +1205,125 @@
     <!-- =========================================================
          HERO / ABOUT
          ========================================================= -->
-    <section id="about" class="px-6 md:px-16 max-w-5xl mx-auto pt-10 md:pt-14 pb-8">
+    <section id="about" class="px-6 md:px-16 max-w-5xl mx-auto pt-10 md:pt-14 pb-7">
       <div class="space-y-5">
-
-        <div class="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-surface border border-border text-textSoft text-sm w-fit">
-          <span class="pulse-dot"></span>
-          <span class="font-mono text-xs">Open to internships &amp; research collaborations</span>
-        </div>
-
         <div>
-          <p class="section-label">Human Factors &middot; HCI &middot; Assistive AI</p>
+          <p class="section-label">Human Factors &middot; Human–Computer Interaction &middot; Human-Centered AI</p>
           <h1 class="font-display text-5xl md:text-7xl font-light text-textMain leading-[1.05] tracking-tight">
-            Hi, I'm <span class="font-display-italic gradient-text clip-safe">Manohar Golleru</span>
+            <span class="font-display-italic gradient-text clip-safe">Manohar Golleru</span>
           </h1>
           <p class="mt-4 text-xl md:text-2xl text-textSoft font-light">
-            PhD candidate studying how people interact with intelligent systems.
+            I build and evaluate systems for communication, attention, and human–robot interaction.
+          </p>
+          <p class="mt-4 text-textSoft leading-relaxed">
+            I’m a Ph.D. candidate in Industrial and Systems Engineering at the University at Buffalo, concentrating in Human Factors and Ergonomics. My work spans assistive AI, clinical interfaces, wearable sensing, and mixed reality. I’m interested in industry research, applied engineering, and postdoctoral roles.
           </p>
         </div>
+        <div class="flex flex-wrap gap-3 pt-2" aria-label="Explore by area">
+          <a href="#case-aac" class="btn-primary">Accessibility &amp; conversational AI</a>
+          <a href="#case-gaze" class="btn-secondary">Clinical HCI &amp; measurement</a>
+          <a href="#case-xr" class="btn-secondary">XR &amp; robotics</a>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#publications" class="btn-secondary">Publications</a>
+          <button onclick="toggleCVModal(true)" class="btn-secondary" aria-haspopup="dialog" aria-controls="cv-modal">Preview CV</button>
+          <a href="#contact" class="btn-secondary">Contact</a>
+        </div>
+      </div>
+    </section>
 
-        <div class="card p-6 md:p-7 border-l-2 border-l-primary">
-          <p class="text-[17px] md:text-lg text-textMain leading-relaxed">
-            I study how people interact with machines and intelligent systems, with a focus on
-            <span class="text-primary font-medium">human-machine interaction</span>,
-            <span class="text-primary font-medium">assistive AI communication</span>, and
-            <span class="text-primary font-medium">user-centered design</span>. My work aims to develop technologies that
-            support human abilities, strengthen communication, and meaningfully improve everyday life.
+    <section id="projects" class="px-6 md:px-16 max-w-6xl mx-auto py-6 md:py-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <h2 class="section-title">Selected work</h2>
+        <div class="flex flex-wrap gap-2" id="project-filters" role="group" aria-label="Filter projects by category">
+          <button class="pub-filter-btn active" aria-pressed="true" onclick="filterProjects('all', this)">All</button>
+          <button class="pub-filter-btn" aria-pressed="false" onclick="filterProjects('accessibility', this)">Accessibility &amp; AI</button>
+          <button class="pub-filter-btn" aria-pressed="false" onclick="filterProjects('health', this)">Clinical &amp; measurement</button>
+          <button class="pub-filter-btn" aria-pressed="false" onclick="filterProjects('xr', this)">XR &amp; robotics</button>
+          <button class="pub-filter-btn" aria-pressed="false" onclick="filterProjects('design', this)">Usability &amp; design</button>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <article id="case-aac" class="card p-6 project-item work-case" data-category="accessibility">
+          <p class="text-primary text-sm mb-2">Completed master’s thesis · Two dyads</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">Partner-facing displays for assistive conversation</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I designed and ran a comparison of speech-generating devices with and without a partner-facing display, then coded talk and gaze and analyzed interview feedback.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> Partners shared attention and waited passively less often with the display. Some conversations also saw more talk-over and repair. This exploratory result supports testing how much of the emerging message to reveal.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4"><a class="pub-link" href="https://ubwp.buffalo.edu/converseaac/projects/">Read the lab’s thesis summary</a><a class="pub-link" href="clarification-demo.html">Explore the clarification demo</a></div>
+        </article>
+        <article id="case-dean" class="card p-6 project-item work-case" data-category="accessibility">
+          <p class="text-primary text-sm mb-2">Working research prototype · Co-director</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">DEAN &amp; open-source assistive AI</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I co-directed DEAN and built components connecting live speech recognition, language-model suggestions, and neural speech. I helped move the workflow into a browser and contributed to the OS-DPI platform.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> The team documented a browser-based research probe that participants could open on their own devices. My work connects conversational behavior, accessibility choices, and system implementation.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4"><a class="pub-link" href="https://ubwp.buffalo.edu/converseaac/deliverable-dean/">Lab project and architecture</a><a class="pub-link" href="https://ubwp.buffalo.edu/converseaac/demo/">Try the lab demo</a><a class="pub-link" href="https://github.com/gbishop/OS-DPI/pull/34">Open-source contribution</a></div>
+        </article>
+        <article id="case-gaze" class="card p-6 project-item work-case" data-category="health">
+          <p class="text-primary text-sm mb-2">Research tool and published study · 71 surgeons</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">Surgical gaze &amp; AI guidance</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I built a web application that captures eye-tracking streams and generates comparative gaze heatmaps. In a related study, I contributed to data collection and qualitative coding of surgeons’ feedback.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> Attendings emphasized support for decisions and feedback, while residents emphasized visualization and education. Those preferences can guide which cues to test in a future performance study.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4"><a class="pub-link" href="https://pubmed.ncbi.nlm.nih.gov/42115373/">Gaze guidance study</a><a class="pub-link" href="https://pubmed.ncbi.nlm.nih.gov/42085765/">Visual orientation study</a></div>
+        </article>
+        <article id="case-wearables" class="card p-6 project-item work-case" data-category="health">
+          <p class="text-primary text-sm mb-2">Published feasibility study · 28 participants</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">Wearable sensing &amp; model validation</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I worked with wrist-worn sensor data and built feature extraction and classification pipelines. Our evaluation assigned each participant’s data to a single fold to reduce leakage.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> The best alcohol-impairment XGBoost model achieved 80% accuracy in a controlled feasibility study. The separate cannabis study used its own participants, outcomes and metrics.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4"><a class="pub-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12805382/">Alcohol study and validation</a><a class="pub-link" href="https://doi.org/10.1007/s13181-026-01164-2">Cannabis study</a></div>
+        </article>
+        <article id="case-xr" class="card p-6 project-item work-case" data-category="xr">
+          <p class="text-primary text-sm mb-2">Working Unity/Quest prototype · Dissertation study planned</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">Quest simulator for robot personal space</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I built a mixed-reality simulator that places virtual humanoid and delivery robots in a physical room. A researcher can configure approach direction and distance, run controlled approach and return trials, and view live status from a dashboard.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> The development build was exercised on Quest 3, and editor trials checked requested versus measured stopping distances. The dissertation design examines how robot form and graded social norm violations affect interaction. Participant testing is planned.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4"><a class="pub-link" href="quest-proxemics-demo.html">Explore the trial schematic</a></div>
+        </article>
+        <article id="case-models" class="card p-6 project-item work-case" data-category="accessibility">
+          <p class="text-primary text-sm mb-2">Model training and offline evaluation · Research in progress</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">Small language models for assistive dialogue</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I built and ran fine-tuning and distillation experiments for compact language models, designed paired evaluations, and analyzed whether generated suggestions preserve who spoke or acted.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> The experiments compare baseline and tuned behavior, quality and latency. They inform which model to use and what failures to investigate. The offline evaluations address a bounded set of tasks.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4"><a class="pub-link" href="clarification-demo.html">Explore a fictional clarification example</a></div>
+        </article>
+        <article id="case-mhealth" class="card p-6 project-item work-case" data-category="design">
+          <p class="text-primary text-sm mb-2">Completed design project · Formative usability</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">mHealth app usability and prototyping</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I built low- and high-fidelity prototypes in Figma, conducted usability tests and revised workflows based on feedback.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> I presented the design at a university pitch competition, where the project placed third.</p>
+          
+        </article>
+        <article id="case-ergonomics" class="card p-6 project-item work-case" data-category="design">
+          <p class="text-primary text-sm mb-2">Applied assessment · Human factors</p>
+          <h3 class="font-display text-xl font-medium text-textMain mb-3">Workplace ergonomics</h3>
+          <p class="text-textSoft mb-3 leading-relaxed"><strong class="text-textMain">My contribution.</strong> I used methods such as RULA and ACGIH-TLV to examine physical tasks and identify musculoskeletal risk factors.</p>
+          <p class="text-textSoft leading-relaxed"><strong class="text-textMain">Evidence.</strong> The assessment connected workplace observations to candidate design or process changes.</p>
+          
+        </article>        <article class="card card-interactive p-6 flex flex-col cursor-pointer project-item group" onclick="toggleModal(true)" data-category="xr" tabindex="0" role="button" aria-haspopup="dialog" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModal(true);}">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+              <div class="p-2.5 rounded-lg bg-green-900/30 text-green-400 mr-3" aria-hidden="true"><i class="fas fa-robot"></i></div>
+              <h3 class="font-display text-xl font-medium text-textMain group-hover:text-primary transition-colors">Drone Show Simulation</h3>
+            </div>
+            <i class="fas fa-expand-alt text-textMuted group-hover:text-primary" aria-hidden="true"></i>
+          </div>
+          <p class="text-textSoft mb-5 flex-grow text-[15px] leading-relaxed">
+            Built a Flask interface, an OpenCV image-to-waypoint pipeline, and PX4/Gazebo software-in-the-loop integration to test multi-drone formations.
           </p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2" role="list" aria-label="Key statistics">
-          <div class="stat-pill" role="listitem">
-            <div class="stat-number">9</div>
-            <div class="stat-label">Publications &amp; talks</div>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="skill-chip">PX4</span>
+            <span class="skill-chip">Gazebo</span>
+            <span class="skill-chip">Python</span>
           </div>
-          <div class="stat-pill" role="listitem">
-            <div class="stat-number">2</div>
-            <div class="stat-label">Active research labs</div>
+          <div class="text-primary font-mono text-[11px] uppercase tracking-widest border-t border-border pt-3">
+            View case study <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i>
           </div>
-          <div class="stat-pill" role="listitem">
-            <div class="stat-number">3+</div>
-            <div class="stat-label">Years of research</div>
-          </div>
-          <div class="stat-pill" role="listitem">
-            <div class="stat-number">'27</div>
-            <div class="stat-label">PhD expected</div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-3 pt-3">
-          <a href="#contact" class="btn-primary">
-            Contact me <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
-          </a>
-          <a href="#publications" class="btn-secondary">
-            View research
-          </a>
-          <button onclick="toggleCVModal(true)" class="btn-secondary" aria-haspopup="dialog" aria-controls="cv-modal">
-            <i class="fas fa-file-pdf mr-2" aria-hidden="true"></i> Preview CV
-          </button>
-        </div>
+        </article>
+      </div>
+      <div class="card p-6 mt-5 work-case" id="case-evaluation">
+        <h3 class="font-display text-xl font-medium text-textMain mb-2">When should an assistant clarify?</h3>
+        <p class="text-textSoft mb-4">Compare three decision rules over fictional dialogues, inspect why each case was labeled, and see how the cost of a wrong guess changes the tradeoff. This interactive demonstration uses no live model or participant data.</p>
+        <a href="clarification-demo.html" class="btn-secondary">Run the clarification demo</a>
       </div>
     </section>
 
@@ -1279,11 +1342,11 @@
             <span class="font-mono text-xs text-textMuted">University at Buffalo</span>
           </div>
           <h3 class="font-display text-2xl md:text-3xl text-textMain font-medium leading-tight mb-3">
-            PhD, <span class="font-display-italic">Human Factors &amp; Ergonomics</span>
+            Ph.D., <span class="font-display-italic">Industrial &amp; Systems Engineering</span>
           </h3>
 
           <div class="mt-5 pt-5 border-t border-border">
-            <h4 class="font-mono text-xs text-textMuted uppercase tracking-widest mb-3">Key research focus</h4>
+            <h4 class="font-mono text-xs text-textMuted uppercase tracking-widest mb-3">Human Factors &amp; Ergonomics concentration</h4>
             <p class="text-textSoft leading-relaxed">
               How humans interact with robots: social norms, behavior modeling, and the dynamics of trust and
               communication. My work examines how these interactions can be simulated and studied in VR/XR
@@ -1335,7 +1398,7 @@
           </div>
           <ul class="list-disc pl-5 space-y-2 text-textSoft colored-bullets text-[15px] md:text-base leading-relaxed">
             <li>Built AI-driven assistive communication systems using large language models (LLMs) and RAG frameworks (LightRAG, GraphRAG) for AAC users with ALS and cerebral palsy.</li>
-            <li>Created <strong class="text-textMain">DEAN</strong> (Dynamic, Expressive, Augmented Narrator), an LLM-based platform enabling adaptive and expressive message generation.</li>
+            <li>Co-directed <strong class="text-textMain">DEAN</strong> (Dynamic, Expressive, Augmented Narrator), an LLM-based platform enabling adaptive and expressive message generation.</li>
             <li>Developed conversational pipelines integrating low-latency ASR (Deepgram Nova 2), neural TTS (Microsoft Neural Speech), and real-time tunneling via Raspberry Pi and Ngrok.</li>
             <li>Ran human-subject studies on AAC-mediated interaction, combining interface design, usability testing, and multimodal analysis using ELAN and R.</li>
             <li>Contributed to <strong class="text-textMain">OS-DPI</strong>, a Node.js environment supporting AAC interface prototyping.</li>
@@ -1352,7 +1415,7 @@
             <span class="font-mono text-xs px-2.5 py-1 rounded uppercase tracking-widest border" style="background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border);">Apr 2024 – Present</span>
           </div>
           <ul class="list-disc pl-5 space-y-2 text-textSoft colored-bullets text-[15px] md:text-base leading-relaxed">
-            <li>Built machine learning pipelines (SVM, tree-based models) using time-series biomarker data to detect cannabis- and alcohol-related impairment with <strong class="text-textMain">~80% accuracy</strong>.</li>
+            <li>Developed wearable-sensor analysis and classification pipelines for separate alcohol and cannabis feasibility studies. The best alcohol model reached 80% accuracy in participant-grouped validation.</li>
             <li>Conducted statistical analyses (ANOVA, t-tests) and created data visualizations to guide model refinement.</li>
             <li>Developed a custom web application for real-time surgeon eye-tracking data processing and analysis.</li>
             <li>Designed pilot studies examining differences in surgeon gaze patterns to inform the development of AI-assisted surgical systems.</li>
@@ -1366,93 +1429,7 @@
     <!-- =========================================================
          PROJECTS
          ========================================================= -->
-    <section id="projects" class="px-6 md:px-16 max-w-6xl mx-auto py-6 md:py-8">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div>
-          <h2 class="section-title">Projects</h2>
-        </div>
 
-        <div class="flex gap-2" id="project-filters" role="group" aria-label="Filter projects by category">
-          <button class="pub-filter-btn active" onclick="filterProjects('all', this)">All</button>
-          <button class="pub-filter-btn" onclick="filterProjects('ai', this)">AI / ML</button>
-          <button class="pub-filter-btn" onclick="filterProjects('ux', this)">UX</button>
-          <button class="pub-filter-btn" onclick="filterProjects('ergonomics', this)">Ergonomics</button>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-4">
-
-        <article class="card p-6 flex flex-col project-item" data-category="ai">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center">
-              <div class="p-2.5 rounded-lg bg-blue-900/30 text-blue-400 mr-3" aria-hidden="true"><i class="fas fa-hands-helping"></i></div>
-              <h3 class="font-display text-xl font-medium text-textMain">Open-Source AAC</h3>
-            </div>
-            <a href="https://github.com/UNC-Project-Open-AAC/OS-DPI" target="_blank" rel="noopener" class="text-textMuted hover:text-primary transition" aria-label="View on GitHub">
-              <i class="fab fa-github text-xl" aria-hidden="true"></i>
-            </a>
-          </div>
-          <p class="text-textSoft mb-5 flex-grow text-[15px] leading-relaxed">
-            Contributed to OS-DPI, an open-source AAC research platform, by implementing emotive TTS, in-built ASR, and location-aware LLM responses.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="skill-chip">Open Source</span>
-            <span class="skill-chip">Node.js</span>
-          </div>
-        </article>
-
-        <article class="card card-interactive p-6 flex flex-col cursor-pointer project-item group" onclick="toggleModal(true)" data-category="ai" tabindex="0" role="button" aria-haspopup="dialog" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModal(true);}">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center">
-              <div class="p-2.5 rounded-lg bg-green-900/30 text-green-400 mr-3" aria-hidden="true"><i class="fas fa-robot"></i></div>
-              <h3 class="font-display text-xl font-medium text-textMain group-hover:text-primary transition-colors">Drone Show Simulation</h3>
-            </div>
-            <i class="fas fa-expand-alt text-textMuted group-hover:text-primary" aria-hidden="true"></i>
-          </div>
-          <p class="text-textSoft mb-5 flex-grow text-[15px] leading-relaxed">
-            Developed and tested drone simulation environments in Gazebo to evaluate collision avoidance, sensor fusion, and navigation algorithms for robust flight control.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="skill-chip">PX4</span>
-            <span class="skill-chip">Gazebo</span>
-            <span class="skill-chip">Python</span>
-          </div>
-          <div class="text-primary font-mono text-[11px] uppercase tracking-widest border-t border-border pt-3">
-            View case study <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i>
-          </div>
-        </article>
-
-        <article class="card p-6 flex flex-col project-item" data-category="ux">
-          <div class="flex items-center mb-4">
-            <div class="p-2.5 rounded-lg bg-purple-900/30 text-purple-400 mr-3" aria-hidden="true"><i class="fas fa-mobile-screen"></i></div>
-            <h3 class="font-display text-xl font-medium text-textMain">mHealth App UI Design</h3>
-          </div>
-          <p class="text-textSoft mb-5 flex-grow text-[15px] leading-relaxed">
-            Created low- and high-fidelity prototypes in Figma, ran user testing, and refined the interface, securing a 3rd-place finish at a business pitch competition.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="skill-chip">Figma</span>
-            <span class="skill-chip">UI/UX</span>
-            <span class="skill-chip">User testing</span>
-          </div>
-        </article>
-
-        <article class="card p-6 flex flex-col project-item" data-category="ergonomics">
-          <div class="flex items-center mb-4">
-            <div class="p-2.5 rounded-lg bg-red-900/30 text-red-400 mr-3" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
-            <h3 class="font-display text-xl font-medium text-textMain">Workplace Ergonomics</h3>
-          </div>
-          <p class="text-textSoft mb-5 flex-grow text-[15px] leading-relaxed">
-            Performed ergonomic assessments (RULA, ACGIH-TLV) to identify musculoskeletal risks and implemented solutions that improved workplace safety and efficiency.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="skill-chip">RULA</span>
-            <span class="skill-chip">ACGIH-TLV</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
 
     <div class="max-w-5xl mx-auto px-6 md:px-16"><div class="divider-line"></div></div>
 
@@ -1463,7 +1440,7 @@
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <h2 class="section-title">Research &amp; publications</h2>
-          <p class="text-textMuted text-sm mt-1">Author "Golleru, M." highlighted across all citations.</p>
+
         </div>
 
         <div class="flex flex-wrap gap-2" id="pub-filters" role="group" aria-label="Filter publications by type">
@@ -1476,6 +1453,17 @@
       </div>
 
       <div class="space-y-4" id="pub-list">
+
+        <article class="pub-card" data-type="journal" data-year="2026">
+          <div class="pub-year-rail">2026</div>
+          <div>
+            <span class="pub-type-badge pub-type-journal">Journal</span>
+            <h3 class="pub-title">Investigating the Physiology of Cannabis Intoxication and Impairment Using Wearable Sensors</h3>
+            <p class="pub-authors">Kaczor, E. E., <span class="author-self">Golleru, M.</span>, Smith, E. E., Conner, B. T., Vaid, R. A., Mitchell, M., Cavuoto, L., &amp; Kelleran, K. J.</p>
+            <p class="pub-venue">Journal of Medical Toxicology, 2026.</p>
+            <a class="pub-link" href="https://doi.org/10.1007/s13181-026-01164-2">View article</a>
+          </div>
+        </article>
 
         <article class="pub-card" data-type="journal" data-year="2026">
           <div class="pub-year-rail">2026</div>
@@ -1708,7 +1696,7 @@
           Let's <span class="font-display-italic gradient-text">talk</span>.
         </h2>
         <p class="text-textMuted mb-6">
-          Open to research collaborations, internships, and conversations about HCI, AAC, or human–AI interaction.
+          Open to industry and academic opportunities in human factors, accessibility, applied AI, healthcare, and XR.
         </p>
 
         <form action="https://formspree.io/f/xjkjqgjj" method="POST" class="space-y-5" novalidate>
@@ -1802,14 +1790,14 @@
           <span class="truncate">Curriculum Vitae <span class="font-display-italic text-textMuted hidden sm:inline">· Manohar Golleru</span></span>
         </h3>
         <div class="flex items-center gap-2 flex-shrink-0">
-          <a href="assets/CV.pdf"
+          <a href="https://manohargolleru.github.io/Profile/assets/CV.pdf"
              target="_blank" rel="noopener"
              class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-border-strong text-textSoft hover:text-primary hover:border-primary transition"
              style="border-color: var(--border-strong);"
              aria-label="Open CV in new tab">
             <i class="fas fa-external-link-alt" aria-hidden="true"></i> Open
           </a>
-          <a href="assets/CV.pdf"
+          <a href="https://manohargolleru.github.io/Profile/assets/CV.pdf"
              download="Manohar-Golleru-CV.pdf"
              class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md text-white font-semibold transition"
              style="background: var(--primary);"
@@ -1914,12 +1902,26 @@
 
     // ====== PROJECT FILTERING ======
     window.filterProjects = function(category, btn) {
-      document.querySelectorAll('#project-filters .pub-filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#project-filters .pub-filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       btn.classList.add('active');
       document.querySelectorAll('.project-item').forEach(item => {
         item.style.display = (category === 'all' || item.dataset.category === category) ? '' : 'none';
       });
     };
+
+
+    document.querySelectorAll('#about a[href^="#case-"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target && target.style.display === 'none') {
+          const showAll = document.querySelector('#project-filters button');
+          window.filterProjects('all', showAll);
+        }
+      });
+    });
 
     // ====== PUBLICATION FILTERING ======
     window.filterPubs = function(type, btn) {
@@ -1961,7 +1963,7 @@
     };
 
     // ====== CV PREVIEW MODAL ======
-    const CV_URL = 'assets/CV.pdf';
+    const CV_URL = 'https://manohargolleru.github.io/Profile/assets/CV.pdf';
     const CV_FALLBACK_URL = 'https://raw.githubusercontent.com/ManoharGolleru/Profile/main/assets/CV.pdf';
     const cvContainer = document.getElementById('cv-viewer-container');
 
@@ -2077,3 +2079,4 @@
   </script>
 </body>
 </html>
+
