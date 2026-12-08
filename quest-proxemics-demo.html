@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive schematic of a virtual robot approach and retreat trial for mixed-reality human–robot interaction.">
+<title>Robot approach and retreat | Manohar Golleru</title>
+<style>
+:root{color-scheme:light;--ink:#172729;--paper:#f7f6f1;--panel:#fffefd;--green:#0b594c;--line:#cbd8d0;--muted:#475c5b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:66rem;margin:auto;padding:1.5rem clamp(1rem,5vw,4rem) 3rem}
+a{color:var(--green);text-underline-offset:.18em}header{max-width:47rem;margin:2rem 0}
+h1{font:normal clamp(2.4rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.045em;margin:.4rem 0 .8rem}
+h2{font:normal 1.55rem/1.1 Georgia,serif;margin:0 0 .75rem}p{margin:.45rem 0 .8rem}.muted{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:1.1rem 2rem;margin:1rem 0}.controls>div{flex:1 1 13rem}
+label{display:block;font-weight:650;margin-bottom:.25rem}select,input{font:inherit;width:100%}select{padding:.4em;border:1px solid #738783;border-radius:.35rem;background:#fff}
+input[type=range]{accent-color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,1.65rem);border-radius:1.1rem;margin-bottom:1.25rem}
+.scene{position:relative;height:9rem;margin:1.1rem .25rem .2rem;overflow:hidden;border:1px solid var(--line);border-radius:.6rem;background:linear-gradient(180deg,#f0f6f2,#f9fbf8);--stop:35%;--pos:88%}
+.axis{position:absolute;left:12%;right:12%;top:58%;height:1px;background:#9aafa5}
+.start{position:absolute;left:88%;top:24%;height:48%;border-left:1px dashed #829c90}
+.stop{position:absolute;left:var(--stop);top:24%;height:48%;border-left:2px dashed #0b594c}
+.person,.robot{position:absolute;top:58%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#26483d;color:#fff;font-weight:750}
+.person{left:12%;width:2.35rem;height:2.35rem;border-radius:50%}
+.robot{left:var(--pos);width:2.5rem;height:2.5rem;border-radius:.3rem;background:#18416d}
+.robot[data-form=rover]{width:3rem;height:1.8rem;border-radius:.55rem;background:#5b461d}
+.scene-label{position:absolute;bottom:.35rem;font-size:.83rem;color:var(--muted)}
+.scene-label:first-of-type{left:3%}.scene-label:last-of-type{right:3%}
+.state{font-weight:670;margin:.7rem 0}.controls + p{margin-top:0}
+small{display:block;color:var(--muted)}ol{padding-left:1.2rem}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<main>
+<a href="./index.html#case-xr">← Back to the Quest project</a>
+<header>
+<p class="muted">Interactive schematic · Unity/Quest research prototype</p>
+<h1>Robot approach and retreat</h1>
+<p>Explore how the simulator holds a start position fixed while changing how close a virtual robot approaches. This browser schematic illustrates the trial flow and uses example distances.</p>
+</header>
+<section class="panel" aria-labelledby="controls-title">
+<h2 id="controls-title">Inspect the trial</h2>
+<div class="controls">
+<div><label for="form">Robot form</label><select id="form"><option value="humanoid">Humanoid</option><option value="rover">Delivery rover</option></select></div>
+<div><label for="distance">Illustrative stopping distance <output id="distance-value" for="distance"></output></label><input id="distance" type="range" min=".3" max="2.2" step=".1" value="1.2"></div>
+<div><label for="phase">Trial phase</label><select id="phase"><option value="Ready">Ready</option><option value="Approaching">Approaching</option><option value="Dwelling">Greeting and dwell</option><option value="Returning">Returning</option><option value="Complete">Complete</option></select></div>
+</div>
+<div class="scene" id="scene" aria-hidden="true">
+<div class="axis"></div><div class="start"></div><div class="stop"></div>
+<div class="person">P</div><div class="robot" id="robot">R</div>
+<span class="scene-label">Fixed participant reference</span><span class="scene-label">Start</span>
+</div>
+<p id="state" class="state" aria-live="polite"></p>
+<small>The schematic is one-dimensional and is not drawn to scale.</small>
+</section>
+<section class="panel">
+<h2>What the Unity build does</h2>
+<ol>
+<li>Completes Quest room setup and places a virtual robot in a usable space.</li>
+<li>Captures the participant’s reference position at the start of the trial. If the person steps back, the target does not move.</li>
+<li>Runs the configured approach, greeting, dwell and return. A separate researcher dashboard shows the phase and measured stop distance.</li>
+</ol>
+<p class="muted">The Unity build was tested on Quest 3. The doctoral study will examine how people respond to robot behavior. Participant outcomes have yet to be collected.</p>
+</section>
+</main>
+<script>
+"use strict";
+const element = id => document.getElementById(id);
+const descriptions = {
+  Ready:"The robot is waiting at its start position.",
+  Approaching:"The robot is moving toward the fixed starting reference.",
+  Dwelling:"The robot stops at the selected gap and presents the greeting.",
+  Returning:"The robot follows its path back.",
+  Complete:"The robot has returned to the start."
+};
+function draw(){
+  const distance=Number(element("distance").value);
+  const phase=element("phase").value;
+  const form=element("form").value;
+  const stop=20+distance*13;
+  const start=88;
+  const positions={Ready:start,Approaching:(start+stop)/2,Dwelling:stop,Returning:(start+stop)*.5,Complete:start};
+  element("scene").style.setProperty("--stop",stop+"%");
+  element("scene").style.setProperty("--pos",positions[phase]+"%");
+  element("robot").dataset.form=form;
+  element("distance-value").textContent=distance.toFixed(1)+" m";
+  element("state").textContent=descriptions[phase]+" The virtual "+form+" is configured to stop "+distance.toFixed(1)+" m away.";
+}
+for(const [id,event] of [["phase","change"],["form","change"],["distance","input"]]){
+  element(id).addEventListener(event,draw);
+}
+draw();
+</script>
+</body>
+</html>
