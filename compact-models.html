@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Human factors research and engineering by Manohar Golleru.">
+<meta name="theme-color" content="#14231e">
+<title>Compact language models | Manohar Golleru</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="rail">
+<a href="index.html" class="identity"><span class="monogram" aria-hidden="true">M<span>G</span></span><span>Manohar<br>Golleru</span></a>
+<details class="rail-menu" open>
+<summary>Menu</summary>
+<nav aria-label="Portfolio">
+<a href="index.html">Overview</a>
+<div class="nav-group"><span>Case studies</span>
+<a href="compact-models.html" aria-current="page">Compact language models</a><a href="social-robots.html">Human–robot interaction</a><a href="dean.html">Project Converse / DEAN</a><a href="partner-display.html">AAC partner display</a><a href="surgical-gaze.html">Surgical gaze</a><a href="wearables.html">Wearable biosensors</a>
+</div>
+<a href="publications.html">Publications &amp; talks</a>
+</nav>
+</details>
+<div class="rail-links"><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">LinkedIn</a></div>
+</aside>
+<main class="main" id="main" tabindex="-1">
+<header class="case-hero"><p class="kicker">Applied AI · Model evaluation</p><h1>Do the suggestions still mean what the speaker means?</h1><p class="lead">A fluent suggestion can still reverse who did something, confuse who owns an item, or turn an unselected draft into a commitment. I built a training and evaluation pipeline to check whether small language models preserve those distinctions in assistive conversations.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Built the training, distillation, and offline evaluation pipeline</dd></div><div><dt>Evidence</dt><dd>Offline experiments and runnable demo</dd></div></dl></header><div class="method-strip" aria-label="Evaluation sequence"><span>Teacher examples</span><span>Compact model tuning</span><span>Matched role checks</span><span>Decision criteria</span></div><section class="case-section"><h2>Training and evaluation</h2><div><p>I explored teacher distillation and LoRA fine-tuning on compact Liquid Foundation Models (LFM). In one matched experiment, I compared repeated versus varied ways of asking the same underlying question. I evaluated both directions of mirrored role pairs and examined replies and follow-up questions separately.</p></div></section><section class="case-section"><h2>What changed</h2><div><p>The varied-query R11 tuning improved reply and mirrored-role checks across three model-based reviews. Useful follow-up questions and complete role pairs still missed the criteria set before evaluation. Exact rates depend on reviewer judgment and adjudication remains pending.</p></div></section><section class="case-section"><h2>What I did next</h2><div><p>I moved to Gemma E4B as a new baseline for the next iteration and evaluated generation timing separately. Generation timing measures model response time. Conversation timing also includes human review and selection.</p></div></section><section class="demo-callout"><div><p class="kicker">Runnable example</p><h2>When should an agent hold a suggestion?</h2><p>Run a forward-all policy and a context-checking rule on 16 synthetic cases. Inspect every decision, including actor, ownership, commitment, and selection errors.</p></div><a class="button primary" href="action-eval/index.html">Run the evaluation <span aria-hidden="true">↗</span></a></section><section class="case-section"><h2>Related project</h2><div><p><a class="" href="dean.html">Project Converse / DEAN</a> describes the team’s AAC interface and field study. This case covers my separate offline work.</p></div></section><div class="case-pager"><a href="index.html#work">← All projects</a><a href="social-robots.html">Human–robot interaction →</a></div>
+<footer class="footer"><span>Manohar Golleru · University at Buffalo</span>
+<div><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV (PDF)</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn</a></div></footer>
+</main>
+</div>
+<script defer src="navigation.js"></script>
+</body>
+</html>

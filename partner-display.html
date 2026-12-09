@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Human factors research and engineering by Manohar Golleru.">
+<meta name="theme-color" content="#14231e">
+<title>AAC partner display | Manohar Golleru</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="partner-demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="rail">
+<a href="index.html" class="identity"><span class="monogram" aria-hidden="true">M<span>G</span></span><span>Manohar<br>Golleru</span></a>
+<details class="rail-menu" open>
+<summary>Menu</summary>
+<nav aria-label="Portfolio">
+<a href="index.html">Overview</a>
+<div class="nav-group"><span>Case studies</span>
+<a href="compact-models.html">Compact language models</a><a href="social-robots.html">Human–robot interaction</a><a href="dean.html">Project Converse / DEAN</a><a href="partner-display.html" aria-current="page">AAC partner display</a><a href="surgical-gaze.html">Surgical gaze</a><a href="wearables.html">Wearable biosensors</a>
+</div>
+<a href="publications.html">Publications &amp; talks</a>
+</nav>
+</details>
+<div class="rail-links"><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">LinkedIn</a></div>
+</aside>
+<main class="main" id="main" tabindex="-1">
+<header class="case-hero"><p class="kicker">Accessibility · Interaction design</p><h1>What changes when a partner can see the draft?</h1><p class="lead">While someone types on a speech-generating device, their partner has to decide whether to wait, speak, or help. For my master’s thesis I studied how that interaction changed when the partner could see the draft.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Master’s thesis researcher · Study and behavioral coding</dd></div><div><dt>Evidence</dt><dd>Completed thesis and interactive example</dd></div></dl></header><section class="case-section"><h2>What I tested</h2><div><p>Two adult pairs took on device-user and partner roles in a wayfinding task. Each pair completed 14 trials, seven in each display setup. I coded talk, gaze, and repair in ELAN and gathered feedback through questionnaires and interviews.</p></div></section><section class="story-exhibit" aria-labelledby="story-title">
+      <div class="exhibit-heading"><div><p class="eyebrow">Interactive example · Fictional dialogue</p><h3 id="story-title">Play the same turn two ways.</h3></div><button class="button story-next" id="story-next" type="button" hidden>Next moment</button></div>
+      <div class="story-stage" id="story-stage" data-stage="compose">
+        <div class="map-paper"><canvas id="story-map" class="story-map" aria-hidden="true"></canvas></div>
+        <div class="story-readout">
+          <p id="story-prompt" class="utterance">“Where do I turn after the bridge?”</p>
+          <div class="pair">
+            <section><h4>Speaker display only</h4><p id="story-private">The partner sees the speaker working and waits for the device to speak.</p></section>
+            <section><h4>Partner display added</h4><p id="story-visible">The partner sees “Turn…” while the speaker is still choosing the direction.</p></section>
+          </div>
+        </div>
+      </div>
+      <fieldset id="story-step" class="timeline"><legend class="sr-only">Moment in the conversation</legend>
+        <label><input type="radio" name="story" value="compose" checked><span>Compose</span></label>
+        <label><input type="radio" name="story" value="respond"><span>Respond</span></label>
+        <label><input type="radio" name="story" value="confirm"><span>Confirm</span></label>
+      </fieldset>
+      <p id="story-status" class="sr-only" role="status" aria-atomic="true"></p>
+      <noscript><p>The first moment is shown above. Enable JavaScript to step through the turn.</p></noscript>
+    </section>
+
+    <section class="case-section"><h2>What I observed</h2><div><p>Both pairs showed a larger share of coordinated gaze and co-construction, and a lower share of talking-and-waiting. The share of coded talk that involved talking over each other also increased. Repairs varied by pair and by person. This exploratory thesis used two pairs and did not estimate interrater reliability.</p></div></section><section class="case-section"><h2>What I would design next</h2><div><p>Give the speaker control over whether the partner sees a composing cue, draft words, or only the final message. The findings point to a design tradeoff between helping a partner follow along and inviting interruptions.</p></div></section><section class="section"><h2>Thesis and presentation</h2><ul class="paper-list"><li><span class="kicker">University at Buffalo · 2024 · Master’s thesis</span><div><a class="paper-link" href="https://ubwp.buffalo.edu/converseaac/projects/">Partner-facing displays in AAC-mediated conversation</a> </div></li><li><span class="kicker">ASPIRE / HFES · 2024 · First-author presentation</span><div><a class="paper-link" href="https://hfesam2024.conference-program.com/presentation/?id=LECT407&amp;sess=sess200">Partner-facing displays and conversational engagement</a> </div></li></ul></section><div class="case-pager"><a href="index.html#work">← All projects</a><a href="surgical-gaze.html">Surgical gaze →</a></div>
+<footer class="footer"><span>Manohar Golleru · University at Buffalo</span>
+<div><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV (PDF)</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn</a></div></footer>
+</main>
+</div>
+<script defer src="navigation.js"></script>
+</body>
+</html>

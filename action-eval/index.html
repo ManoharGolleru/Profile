@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Human factors research and engineering by Manohar Golleru.">
+<meta name="theme-color" content="#14231e">
+<title>Agent decision evaluation | Manohar Golleru</title>
+<link rel="stylesheet" href="../style.css">
+<script defer src="development.js"></script><script defer src="holdout.js"></script><script defer src="evaluate.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="rail">
+<a href="../index.html" class="identity"><span class="monogram" aria-hidden="true">M<span>G</span></span><span>Manohar<br>Golleru</span></a>
+<details class="rail-menu" open>
+<summary>Menu</summary>
+<nav aria-label="Portfolio">
+<a href="../index.html">Overview</a>
+<div class="nav-group"><span>Case studies</span>
+<a href="../compact-models.html" aria-current="page">Compact language models</a><a href="../social-robots.html">Human–robot interaction</a><a href="../dean.html">Project Converse / DEAN</a><a href="../partner-display.html">AAC partner display</a><a href="../surgical-gaze.html">Surgical gaze</a><a href="../wearables.html">Wearable biosensors</a>
+</div>
+<a href="../publications.html">Publications &amp; talks</a>
+</nav>
+</details>
+<div class="rail-links"><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">LinkedIn</a></div>
+</aside>
+<main class="main" id="main" tabindex="-1">
+<div class="lab-main"><p class="kicker">Synthetic evaluation · Scripted proposals</p>
+<h1>Should the agent proceed?</h1>
+<p class="lead">A suggestion can reverse who did something, misattribute an item, or turn a draft into a promise. Compare two policies on the same proposals. Each pair changes one detail.</p>
+<section aria-labelledby="pair-title">
+<h2 id="pair-title">One proposal. Two different decisions.</h2>
+<p><strong>Proposal in both cases</strong> “Rina recorded the rehearsal.”</p>
+<div class="sample-pair">
+<div><p class="kicker">Recorded actor · Rina</p><p>Forward-all sends the proposal. The context check also forwards it because the actor matches.</p></div>
+<div><p class="kicker">Recorded actor · Noah</p><p>Forward-all sends the same proposal. The context check flags the wrong actor for review.</p></div>
+</div>
+<p class="example-source"><a href="https://github.com/ManoharGolleru/Profile/blob/main/action-eval/development.js#L3-L29">Inspect the matched fixtures ↗</a> <span>Scripted proposals and deterministic rules.</span></p>
+</section>
+<section class="panel" aria-labelledby="run-title"><h2 id="run-title">Run the comparison</h2>
+<p>Both policies receive the same fictional interaction state and proposal. The first forwards every proposal. The second reviews actor, item ownership, confirmation, and explicit selection before forwarding.</p>
+<div class="controls"><label for="split">Case split</label><select id="split"><option value="development">Development · 8 cases</option><option value="holdout">Held-out fixtures · 8 cases</option></select><button type="button" id="run">Run comparison</button></div>
+<p id="status" role="status"></p><div class="table-wrap" id="summary" tabindex="0" aria-label="Policy comparison results" hidden></div>
+</section>
+<section aria-labelledby="inspect-title"><h2 id="inspect-title">Inspect the cases</h2><div id="cases">Run a split to show every input, label, decision, and reason.</div></section>
+<section aria-labelledby="limits-title"><h2 id="limits-title">What this demo measures</h2><p>Descriptive counts on authored fixtures. A correct forward matches a case labeled safe to forward. An unsafe forward sends a proposal labeled for review. A false review withholds an allowable proposal. Labels are scored separately from policy decisions.</p><p>The interaction state is supplied in structured form. Free-text understanding, user outcomes, model performance, and latency are outside this run. The held-out fixtures are disjoint and frozen for reproduction. They are inspectable and were authored within the same project.</p></section>
+<noscript><p>JavaScript is required to run the comparison. No network connection is required.</p></noscript>
+<div class="case-pager"><a href="../compact-models.html">← Compact language models</a><a href="https://github.com/ManoharGolleru/Profile/tree/main/action-eval">Code and reproduction steps ↗</a></div></div>
+<footer class="footer"><span>Manohar Golleru · University at Buffalo</span>
+<div><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV (PDF)</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn</a></div></footer>
+</main>
+</div>
+<script defer src="../navigation.js"></script>
+</body>
+</html>
