@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive, synthetic comparison of when conversational assistants should answer or ask for clarification.">
+<title>When should an assistant clarify? | Manohar Golleru</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f1;--surface:#fffefd;--ink:#172729;--muted:#475c5b;--line:#d4dcd5;--green:#4b397f;--soft:#eee7fc;--warm:#f5e7d8;--rust:#9a4b2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:76rem;margin:auto;padding:1.5rem clamp(1rem,4vw,4rem) 4rem}
+a{color:var(--green);text-underline-offset:.19em}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header{max-width:49rem;margin:2.75rem 0 2.2rem}
+h1,h2,h3{line-height:1.16;margin:0 0 .65rem}
+h1{font:normal clamp(2.6rem,6vw,5.1rem)/.99 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.05em;max-width:13ch}
+h2{font:normal clamp(1.65rem,3vw,2.35rem)/1.1 "Iowan Old Style",Palatino,Georgia,serif}
+h3{font-size:1.08rem}
+p{margin:.55rem 0 1rem}
+.subtle{color:var(--muted)}
+.chip{display:inline-block;background:var(--soft);color:var(--green);border-radius:2rem;font-weight:650;padding:.24rem .68rem;margin-bottom:1rem;font-size:.83rem}
+.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,2.9vw,1.8rem);border-radius:1.05rem;margin:1rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;margin-bottom:1rem}
+label{display:block;font-weight:650;margin-bottom:.35rem}
+select,input,button{font:inherit}
+select{width:100%;padding:.4rem .5rem;border:1px solid #738783;border-radius:.38rem;background:var(--surface);color:var(--ink)}
+input[type=range]{width:min(100%,17.5rem);accent-color:var(--green)}
+.controls > div{flex:1 1 13rem}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.score{border:1px solid var(--line);padding:1rem;border-radius:.65rem;background:var(--surface)}
+.score[data-best=true]{background:var(--soft);border-color:#66998a}
+.score strong{font:normal 2.1rem "Iowan Old Style",Palatino,Georgia,serif;display:block;margin:.45rem 0}
+.score p{font-size:.89rem;margin:0;color:var(--muted)}
+.metrics{margin-top:1rem;font-size:.9rem}
+.case-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;margin-top:1rem}
+.case-grid p{margin:.4rem 0}
+.context{padding:1rem;background:var(--soft);border-radius:.65rem}
+.context blockquote{margin:.6rem 0;font-size:1.14rem}
+.decisions{padding:0;margin:0;list-style:none}
+.decisions li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.decisions li:last-child{border-bottom:0}
+.decisions span{display:block;color:var(--muted);font-size:.92rem}
+details{margin:1rem 0} summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;font-size:.9rem}
+@media(max-width:740px){.scores,.case-grid{grid-template-columns:1fr}header{margin-top:2rem}}
+</style>
+</head>
+<body>
+<main>
+<a href="./compact-models.html">← Compact language models</a>
+<header>
+<span class="chip">Fictional examples · Interactive comparison</span>
+<h1>When should an assistant clarify?</h1>
+<p class="subtle">A quick answer can save a turn. A mistaken assumption can put words in the wrong person’s mouth. Compare three rules on fictional assistive-communication, research, and teamwork scenarios.</p>
+</header>
+<noscript><p>Enable JavaScript to compare the policies and inspect the fictional cases.</p></noscript>
+<section class="panel" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Compare the tradeoff</h2>
+<div class="controls">
+<div><label for="group">Scenario group</label><select id="group"><option value="all">All scenarios</option><option value="Assistive communication">Assistive communication</option><option value="Research assistance">Research assistance</option><option value="Teamwork">Teamwork</option></select></div>
+<div><label for="cost">Cost of a risky assumption <output id="cost-value" for="cost"></output></label><input id="cost" type="range" min="0" max="8" value="3" aria-describedby="equation"></div>
+</div>
+<div class="scores" id="scores" aria-live="polite"></div>
+<p id="equation" class="metrics subtle">Lower is better. Each clarification costs one turn. Answering a case labeled as needing clarification incurs the selected penalty. The highlighted policy has the lowest cost for the current settings.</p>
+</section>
+<section class="panel" aria-labelledby="case-title">
+<h2 id="case-title">Inspect a scenario</h2>
+<label for="case">Fictional scenario</label><select id="case"></select>
+<div class="case-grid">
+<div class="context"><h3 id="case-name"></h3><p id="context"></p><blockquote id="utterance"></blockquote><p id="label"></p></div>
+<div><h3>What each rule would do</h3><ul id="decisions" class="decisions"></ul></div>
+</div>
+</section>
+<details>
+<summary>Method and limits</summary>
+<p>The reference labels and reasons were written alongside the examples. The cue rule sees the request text only and asks if it contains a word such as “it,” “they,” “there,” or “tomorrow.” It sometimes interrupts a clear request and can miss ambiguity that depends on context. The rules make a decision to answer or ask, without generating language.</p>
+<p>This demonstration was implemented with Codex for the portfolio. It uses fictional examples, no participant data and no model APIs. The scores describe this fixed set of examples. A research evaluation would require independently labeled, held-out scenarios, comparison against stronger baselines, and user studies of interruption burden and actual rework.</p>
+</details>
+<footer>Inspired by <a href="https://ubwp.buffalo.edu/converseaac/projects/">research on partner-facing communication displays</a> and <a href="https://ubwp.buffalo.edu/converseaac/deliverable-dean/">the DEAN research prototype</a>.</footer>
+</main>
+<script>
+"use strict";
+const datasets = [
+  ["Assistive communication","Who should call?","Two family members named Alex are in the conversation.","Ask Alex to call me later.",true,"The intended Alex cannot be determined from the conversation."],
+  ["Assistive communication","Clear reply to lunch offer","Your partner just offered lunch. The participant has selected a complete reply.","Tell them I would like a sandwich.",false,"There is one clear conversational partner and the requested wording is complete."],
+  ["Assistive communication","Whose appointment?","Both speakers mentioned having an appointment tomorrow.","Say I can move the appointment.",true,"The message could incorrectly imply that the augmented speaker controls the other appointment."],
+  ["Assistive communication","Correct the food order","The conversation identified one soup order already placed under your name.","Ask them to cancel the soup order.",false,"The order and recipient are already established."],
+  ["Assistive communication","Choose a destination","The last two messages proposed the library and a café.","Let’s meet there.",true,"Two plausible destinations remain."],
+  ["Assistive communication","Make a completed request","The conversation is about a closed window next to the speaker.","Please open the window next to me.",false,"The requested action and target are explicit."],
+  ["Research assistance","Research population","The project has separate cohorts for adolescents and adults.","Find studies on our sample.",true,"The search could mix populations if the assistant guesses."],
+  ["Research assistance","Known paper","The requester selected a single paper in the interface.","Summarize its reported sample size.",false,"The selected paper gives the possessive a concrete referent."],
+  ["Research assistance","Which estimate?","Two analyses report adjusted and unadjusted estimates.","Add it to the draft.",true,"The prompt does not say which estimate to use."],
+  ["Research assistance","Defined search request","The requester wants public peer-reviewed sources.","Find peer-reviewed work on indoor wayfinding in adults.",false,"Topic, publication type and population are explicit."],
+  ["Research assistance","Undefined baseline","Two baseline methods are being considered for the benchmark.","Compare the new method with the baseline.",true,"The baseline method has not been selected."],
+  ["Research assistance","Already selected methods section","Only one open document is selected for summarization.","Summarize the methods section of the selected document.",false,"The document and section are both specified."],
+  ["Teamwork","Whose revision?","Priya and Jordan each submitted a revision.","Send their latest revision to Maya.",true,"The pronoun has two possible referents."],
+  ["Teamwork","Unambiguous meeting day","The group has selected one date and is just confirming it.","Confirm it on the team calendar.",false,"The chosen date is already pinned in the conversation."],
+  ["Teamwork","Address without recipient","The draft was prepared for two different stakeholders with different access needs.","Share the update.",true,"The intended recipient is missing and the version depends on the recipient."],
+  ["Teamwork","Ask for a status update","The task board identifies the project and the assignee.","Ask Priya whether the prototype review is complete.",false,"The requested recipient and question are fully specified."],
+  ["Teamwork","Different local dates","The group spans time zones and currently sees different local dates.","Move the deadline to tomorrow.",true,"A calendar date is safer because local dates differ."],
+  ["Teamwork","Clear wording for the agenda","The agenda document is explicitly selected.","Add a discussion on prototype access to the agenda.",false,"Both the document and the text to add are clear."]
+].map(([group,name,context,request,needsClarification,reason],index)=>({id:index+1,group,name,context,request,needsClarification,reason}));
+
+const policies = [
+  {name:"Always answer",decide:()=>false},
+  {name:"Always clarify",decide:()=>true},
+  {name:"Clarify on cue words",decide:({request})=>/\b(it|its|they|them|their|there|tomorrow)\b/i.test(request)},
+];
+
+const $ = id => document.getElementById(id);
+const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text});
+const results = (scenarios, penalty) => policies.map(policy=>{
+  let asks=0, risky=0, extra=0;
+  for(const scenario of scenarios){
+    const asksHere=policy.decide(scenario);
+    if(asksHere) asks++;
+    if(asksHere && !scenario.needsClarification) extra++;
+    if(!asksHere && scenario.needsClarification) risky++;
+  }
+  return {name:policy.name,asks,risky,extra,cost:asks+risky*penalty};
+});
+const visibleCases = () => datasets.filter(scenario=>$("group").value==="all" || scenario.group===$("group").value);
+
+function renderScores(){
+  const cases=visibleCases();
+  const penalty=Number($("cost").value);
+  $("cost-value").textContent=String(penalty);
+  const entries=results(cases,penalty);
+  const best=Math.min(...entries.map(entry=>entry.cost));
+  $("scores").replaceChildren(...entries.map(entry=>{
+    const card=node("article","");
+    card.className="score";
+    card.dataset.best=String(entry.cost===best);
+    card.append(node("h3",entry.name),node("strong",entry.cost+" cost points"),
+      node("p",entry.asks+" clarifications ("+entry.extra+" unnecessary) · "+entry.risky+" risky answers · "+cases.length+" cases"));
+    return card;
+  }));
+}
+
+function renderCase(){
+  const scenario=datasets.find(item=>item.id===Number($("case").value));
+  $("case-name").textContent=scenario.name;
+  $("context").textContent=scenario.context;
+  $("utterance").textContent="“"+scenario.request+"”";
+  $("label").textContent=(scenario.needsClarification?"Needs clarification. ":"Can answer. ")+scenario.reason;
+  $("decisions").replaceChildren(...policies.map(policy=>{
+    const asks=policy.decide(scenario);
+    const action=asks?"Ask":"Answer";
+    const note=asks ? (scenario.needsClarification?"Resolves ambiguity":"Adds an unnecessary turn") :
+      (scenario.needsClarification?"Makes a risky assumption":"Avoids an unnecessary turn");
+    const item=node("li",policy.name+" · "+action);
+    item.append(node("span",note));
+    return item;
+  }));
+}
+
+function updateGroup(){
+  $("case").replaceChildren(...visibleCases().map(scenario=>new Option(scenario.group+" — "+scenario.name,scenario.id)));
+  renderCase();
+  renderScores();
+}
+
+$("group").addEventListener("change",updateGroup);
+$("case").addEventListener("change",renderCase);
+$("cost").addEventListener("input",renderScores);
+updateGroup();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 <meta name="description" content="Human factors research and engineering by Manohar Golleru.">
 <meta name="theme-color" content="#14231e">
 <title>Project Converse / DEAN | Manohar Golleru</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script defer src="action-eval/evaluate.js"></script><script defer src="dean-demo.js"></script>
 </head>
@@ -19,7 +20,12 @@
 <nav aria-label="Portfolio">
 <a href="index.html">Overview</a>
 <div class="nav-group"><span>Case studies</span>
-<a href="compact-models.html">Compact language models</a><a href="social-robots.html">Human–robot interaction</a><a href="dean.html" aria-current="page">Project Converse / DEAN</a><a href="partner-display.html">AAC partner display</a><a href="surgical-gaze.html">Surgical gaze</a><a href="wearables.html">Wearable biosensors</a>
+<a href="dean.html" aria-current="page">Project Converse / DEAN</a>
+<a href="compact-models.html">Compact language models</a>
+<a href="partner-display.html">AAC partner display</a>
+<a href="surgical-gaze.html">Surgical gaze</a>
+<a href="wearables.html">Wearable biosensors</a>
+<a href="applied-design.html">More work</a>
 </div>
 <a href="publications.html">Publications &amp; talks</a>
 </nav>
@@ -27,15 +33,15 @@
 <div class="rail-links"><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">LinkedIn</a></div>
 </aside>
 <main class="main" id="main" tabindex="-1">
-<header class="case-hero"><p class="kicker">Accessibility · Conversational AI</p><h1>Conversational AI for assistive communication</h1><p class="lead">DEAN listens to a conversation partner and presents possible responses to someone using a speech-generating device. The speaker chooses what to say and when to say it.</p>
-<dl class="facts"><div><dt>My role</dt><dd>Co-directed DEAN with Jeff Higginbotham · Browser integration</dd></div><div><dt>Evidence</dt><dd>Team research prototype and field test</dd></div></dl></header><section class="case-section"><h2>What I built</h2><div><p>I integrated speech recognition, language-model suggestions, and speech synthesis into the browser workflow. The interface makes a suggestion available before it is spoken so that a person can review it and decide whether to use it.</p></div></section><section class="trace" aria-labelledby="trace-title">
+<header class="case-hero"><p class="kicker">Accessibility · Conversational AI</p><h1>Conversational AI for assistive communication</h1><p class="lead">DEAN listens to a conversation partner and presents possible responses to someone using a speech-generating device. The speaker chooses what to say and when to say it.</p><div class="buttons"><a class="button primary" href="https://ubwp.buffalo.edu/converseaac/demo/">Try the team’s DEAN demo ↗</a><a class="button outline" href="#field-test">Read the field evidence ↓</a></div>
+<dl class="facts"><div><dt>My role</dt><dd>Co-directed DEAN with Jeff Higginbotham · Browser integration</dd></div><div><dt>Evidence</dt><dd>Team research prototype and field test</dd></div></dl></header><section class="case-section"><h2>What I built</h2><div><p>I integrated speech recognition, language-model suggestions, and speech synthesis into the browser workflow. The team demo is best viewed on a tablet or computer. The interface makes a suggestion available before it is spoken so that a person can review it and decide whether to use it.</p></div></section><section class="trace" aria-labelledby="trace-title">
       <div class="trace-conversation"><p class="eyebrow">Fictional conversation</p><h3 id="trace-title">When is a suggestion ready to speak?</h3><p class="trace-quote">“I can cover Friday.”</p><p>The assistant proposes the same words in both states. Change what the speaker has done to see the decision change.</p></div>
       <div class="trace-decision">
         <fieldset id="trace-choice" class="switch"><legend>Speaker’s decision</legend><div><label><input type="radio" name="trace" value="draft" checked><span>Previewed</span></label><label><input type="radio" name="trace" value="confirmed"><span>Confirmed</span></label></div></fieldset>
         <p class="trace-result" id="trace-result" role="status" aria-atomic="true"><strong>Hold the draft</strong><span>The speaker has seen the suggestion and has yet to authorize it.</span></p>
         <a class="text-link" href="action-eval/index.html">Run the full synthetic evaluation</a>
       </div>
-    </section><section class="case-section"><h2>Team field test</h2><div><p>Two experienced AAC users took part across 10 sessions. The team compared 10 DEAN role plays with 10 role plays using each participant’s home device and gathered questionnaires and debriefs. The team documented cases where people entered turns earlier, as well as suggestions that missed the speaker’s role or stance. These observations come from two cases.</p></div></section><section class="case-section"><h2>Design implication</h2><div><p>Fast suggestions can help only if they arrive in time and preserve what the speaker means. The {link("compact-model evaluation case","compact-models.html")} shows how I tested some of those failures offline.</p></div></section><section class="section"><h2>Related publication and project</h2><ul class="paper-list"><li><span class="kicker">ACM IUI · 2026 · Coauthor</span><div><a class="paper-link" href="https://doi.org/10.1145/3742413.3789116">SPICA: Scalable and personalized conversational agent framework for AAC users</a> </div></li></ul><p class="text-links"><a class="" href="https://ubwp.buffalo.edu/converseaac/deliverable-dean/">DEAN system and public field-test report</a><a class="" href="https://github.com/gbishop/OS-DPI/pull/34">OS-DPI open-source contribution</a></p></section><div class="case-pager"><a href="index.html#work">← All projects</a><a href="partner-display.html">AAC partner display →</a></div>
+    </section><section class="case-section" id="field-test"><h2>Team field test</h2><div><p>Two experienced AAC users took part across 10 sessions. The team compared 10 DEAN role plays with 10 role plays using each participant’s home device and gathered questionnaires and debriefs. The team documented cases where people entered turns earlier, as well as suggestions that missed the speaker’s role or stance. These observations come from two cases.</p></div></section><section class="case-section"><h2>Design implication</h2><div><p>Fast suggestions can help only if they arrive in time and preserve what the speaker means. The <a href="compact-models.html">compact-model evaluation case</a> shows how I tested some of those failures offline.</p></div></section><section class="section"><h2>Related publication and project</h2><ul class="paper-list"><li><span class="kicker">ACM IUI · 2026 · Coauthor</span><div><a class="paper-link" href="https://doi.org/10.1145/3742413.3789116">SPICA: Scalable and personalized conversational agent framework for AAC users</a> </div></li><li><span class="kicker">Assistive Technology Outcomes and Benefits · 2025 · Coauthor</span><div><a class="paper-link" href="https://www.atia.org/wp-content/uploads/2025/06/ATOB-V19_Final.pdf#page=23">Developing artificial intelligence applications for human conversation: Perspectives, tools, exploratory analyses</a></div></li></ul><p class="text-links"><a class="" href="https://ubwp.buffalo.edu/converseaac/deliverable-dean/">DEAN system and public field-test report</a><a class="" href="https://github.com/gbishop/OS-DPI/pull/34">OS-DPI pull request and code changes</a></p></section><div class="case-pager"><a href="index.html#work">← All projects</a><a href="compact-models.html">Compact language models →</a></div>
 <footer class="footer"><span>Manohar Golleru · University at Buffalo</span>
 <div><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV (PDF)</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn</a></div></footer>
 </main>

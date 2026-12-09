@@ -6,10 +6,14 @@
 <meta name="description" content="Human factors research and engineering by Manohar Golleru.">
 <meta name="theme-color" content="#14231e">
 <title>Human factors researcher and systems builder | Manohar Golleru</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 
+<script defer src="action-eval/development.js"></script>
+<script defer src="action-eval/evaluate.js"></script>
+<script defer src="homepage-demo.js"></script>
 </head>
-<body>
+<body class="landing">
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <aside class="rail">
@@ -19,7 +23,12 @@
 <nav aria-label="Portfolio">
 <a href="index.html" aria-current="page">Overview</a>
 <div class="nav-group"><span>Case studies</span>
-<a href="compact-models.html">Compact language models</a><a href="social-robots.html">Human–robot interaction</a><a href="dean.html">Project Converse / DEAN</a><a href="partner-display.html">AAC partner display</a><a href="surgical-gaze.html">Surgical gaze</a><a href="wearables.html">Wearable biosensors</a>
+<a href="dean.html">Project Converse / DEAN</a>
+<a href="compact-models.html">Compact language models</a>
+<a href="partner-display.html">AAC partner display</a>
+<a href="surgical-gaze.html">Surgical gaze</a>
+<a href="wearables.html">Wearable biosensors</a>
+<a href="applied-design.html">More work</a>
 </div>
 <a href="publications.html">Publications &amp; talks</a>
 </nav>
@@ -27,43 +36,49 @@
 <div class="rail-links"><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">LinkedIn</a></div>
 </aside>
 <main class="main" id="main" tabindex="-1">
-<section class="hero">
-<div class="hero-copy">
-<p class="kicker">University at Buffalo · Human Factors PhD candidate</p>
-<h1>Manohar<br>Golleru<span>.</span></h1>
-<p class="position">Human factors researcher<br>and systems builder.</p>
-<p class="lead">I build and study technologies people have to interpret and act on, from an AI suggesting what to say to a robot navigating a shared space.</p>
-<div class="buttons"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button outline" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">Download CV</a></div>
-</div>
-<figure class="profile-image">
-<img src="assets/pic.jpeg" alt="Manohar Golleru" width="630" height="690" fetchpriority="high">
 
-</figure></section>
-<section class="section work" id="work"><div class="section-head"><h2>Selected work</h2><a href="publications.html">Publications & talks <span aria-hidden="true">↗</span></a></div>
-<ol class="project-list"><li><a class="project-row" href="compact-models.html">
-<div><span class="kicker">Applied AI · Model evaluation</span><h3>Compact language models</h3><p>Fine-tuning, teacher distillation, and evaluation of role and intent in AI-generated conversational suggestions.</p></div>
-<span class="row-end"><span>Offline experiments and runnable demo</span><span class="arrow" aria-hidden="true">↗</span></span>
-</a></li><li><a class="project-row" href="social-robots.html">
-<div><span class="kicker">XR · Dissertation</span><h3>Human–robot interaction</h3><p>A Unity and Meta Quest research platform for studying how people respond when virtual robots violate social norms.</p></div>
-<span class="row-end"><span>Headset-tested prototype</span><span class="arrow" aria-hidden="true">↗</span></span>
-</a></li><li><a class="project-row" href="dean.html">
-<div><span class="kicker">Accessibility · Conversational AI</span><h3>Project Converse / DEAN</h3><p>A browser-based assistive communication system that lets the speaker choose which AI suggestions to say.</p></div>
-<span class="row-end"><span>Team research prototype and field test</span><span class="arrow" aria-hidden="true">↗</span></span>
-</a></li><li><a class="project-row" href="partner-display.html">
-<div><span class="kicker">Accessibility · Interaction design</span><h3>AAC partner display</h3><p>A mixed-methods thesis on how sharing a draft changes gaze and conversation around a speech-generating device.</p></div>
-<span class="row-end"><span>Completed thesis and interactive example</span><span class="arrow" aria-hidden="true">↗</span></span>
-</a></li><li><a class="project-row" href="surgical-gaze.html">
-<div><span class="kicker">Healthcare HCI · Visualization</span><h3>Surgical gaze</h3><p>A gaze visualization tool and collaborative research on visual orientation and AI guidance in surgery.</p></div>
-<span class="row-end"><span>Research tool and two journal papers</span><span class="arrow" aria-hidden="true">↗</span></span>
-</a></li><li><a class="project-row" href="wearables.html">
-<div><span class="kicker">Human sensing · Applied ML</span><h3>Wearable biosensors</h3><p>Wearable signal processing and model validation in separate feasibility studies of alcohol and cannabis impairment.</p></div>
-<span class="row-end"><span>Two published feasibility studies</span><span class="arrow" aria-hidden="true">↗</span></span>
-</a></li></ol></section>
-<section class="section story"><h2>How I work</h2><div>
-<p>My path from mechanical engineering to human factors taught me to ask both how a system works and how people make sense of it. My master’s thesis followed the small decisions people make while someone is composing on a speech-generating device. In my doctorate, I’m studying how people respond to virtual robots that share their space.</p>
-<p>I like building the research tools as much as running the study. At Buffalo that has meant making the interfaces, setting up evaluations, and collaborating with people in communication disorders, computer science, and surgery.</p>
-</div></section>
-<section class="section earlier"><h2>Earlier engineering and design</h2><p>I’ve also built and tested drone simulations with PX4 and Gazebo, prototyped a mobile health interface in Figma, and carried out workplace ergonomics assessments. <a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">More in my CV</a>.</p></section>
+<section class="hero opening" aria-labelledby="opening-title">
+<div class="hero-copy">
+<div class="persona"><img src="assets/pic.jpeg" alt="" width="54" height="54" fetchpriority="high"><div><p>Manohar Golleru</p><span>Human Factors PhD candidate · University at Buffalo</span></div></div>
+<h1 id="opening-title">I build tools.<br>I study how<br>people <em>use them.</em></h1>
+<p class="lead">My work spans assistive communication, AI evaluation, and healthcare. I build the interface or analysis, then look closely at what happens when someone uses it.</p>
+<div class="buttons"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button outline" href="assets/CV.pdf">Download CV</a></div>
+</div>
+<aside class="proof" aria-labelledby="proof-title">
+<p class="kicker">Try a synthetic AI evaluation</p>
+<h2 id="proof-title">Who did it?</h2>
+<p>Change who is named in the record. Does each policy still pass on the same message?</p>
+<blockquote id="proof-proposal">“Rina recorded the rehearsal.”</blockquote>
+<fieldset class="choice" id="proof-actor"><legend>Recorded actor</legend>
+<label><input type="radio" name="actor" value="d-1A" checked><span>Rina</span></label><label><input type="radio" name="actor" value="d-1B"><span>Noah</span></label></fieldset>
+<div class="proof-verdict" aria-live="polite" aria-atomic="true"><p><span>Forward-all</span> <strong id="proof-baseline">Forward</strong></p><p><span>Context check</span> <strong id="proof-guard">Forward</strong></p><p id="proof-detail">The actor matches the record.</p></div>
+<p class="proof-scope">Fictional fixture · Runs on rules</p>
+<a class="proof-link" href="action-eval/index.html">Run the full comparison <span aria-hidden="true">→</span></a>
+<noscript><p>The Rina example is shown. Enable JavaScript to switch actors.</p></noscript>
+</aside>
+</section>
+<section class="section work" id="work"><div class="section-head"><h2>Selected work</h2><a href="publications.html">Publications &amp; talks <span aria-hidden="true">↗</span></a></div>
+<ul class="work-gallery">
+<li class="work-lead"><a class="work-tile" href="dean.html">
+<div class="tile-copy"><p class="kicker">Assistive technology · Team prototype</p><h3>Giving the speaker the final say</h3><p>I co-directed DEAN and built the browser workflow that connects speech recognition, AI suggestions, and synthesized speech. The speaker chooses which suggestions to use.</p><span class="tile-link">Explore DEAN <span aria-hidden="true">↗</span></span></div>
+<div class="tile-art turn-art" aria-hidden="true"><div class="device"><span>Partner asks</span><b>“Do you want to go for a walk?”</b><div><i>Yes, let’s go.</i><i>Maybe later.</i><i>Where to?</i></div><small>Illustrative interface</small></div></div></a></li>
+<li><a class="work-tile" href="compact-models.html">
+<div class="tile-copy"><p class="kicker">Applied AI · Offline experiments</p><h3>Teaching small models to keep roles straight</h3><p>I built fine-tuning, distillation, and matched evaluations for assistive dialogue. The results changed which model I chose to develop next.</p><span class="tile-link">See the evaluation <span aria-hidden="true">↗</span></span></div>
+<div class="tile-art model-art" aria-hidden="true"><span>Same proposal</span><b>Different actor.</b><div><i>✓ Forward</i><i>↳ Review</i></div></div></a></li>
+<li><a class="work-tile" href="partner-display.html">
+<div class="tile-copy"><p class="kicker">Accessibility · Completed thesis</p><h3>What changes when a partner sees the draft?</h3><p>Two pairs showed more shared attention and more talk-over as shares of the coded behavior. Step through a fictional exchange to see the tradeoff.</p><span class="tile-link">Explore the partner display <span aria-hidden="true">↗</span></span></div>
+<div class="tile-art display-art" aria-hidden="true"><span>Speaker’s draft</span><b>“Turn ri…”</b><span>Partner sees</span><b>“Turn ri…”</b><small>Illustrative display</small></div></a></li>
+<li><a class="work-tile" href="surgical-gaze.html">
+<div class="tile-copy"><p class="kicker">Healthcare HCI · Research tool and papers</p><h3>How surgeons make sense of what they see</h3><p>I built a gaze visualization app and coauthored two studies on visual orientation and AI guidance.</p><span class="tile-link">Read the surgical gaze case <span aria-hidden="true">↗</span></span></div>
+<div class="tile-art gaze-art" aria-hidden="true"><div></div><small>Illustrative gaze map</small></div></a></li>
+<li><a class="work-tile" href="wearables.html">
+<div class="tile-copy"><p class="kicker">Human sensing · Published feasibility study</p><h3>What can a wrist sensor tell us?</h3><p>I turned movement and physiological signals into features and evaluated classifiers in separate alcohol and cannabis studies.</p><span class="tile-link">Compare published results <span aria-hidden="true">↗</span></span></div>
+<div class="tile-art data-art" aria-hidden="true"><b>80<span>%</span></b><small>Breath-alcohol classification<br>Controlled study</small><div><i></i><i></i><i></i></div></div></a></li>
+</ul></section>
+<section class="section story"><h2>From engineering<br>to human factors</h2><div>
+<p>I came to human factors through mechanical engineering. My master’s thesis followed the small decisions people make while someone is composing on a speech-generating device. That work made me pay attention to what the person on the other side of an interface needs to know, and how quickly they need to know it.</p>
+<p>At Buffalo I’ve worked across communication disorders, computer science, industrial engineering, and surgery. I’ve also helped communication-disorders students prototype AAC interfaces and mentored master’s students building with language models.</p></div></section>
+<section class="section earlier"><div class="section-head"><h2>More work</h2><a href="applied-design.html">Design and engineering <span aria-hidden="true">↗</span></a></div><p>Drone formation simulation, mobile-health prototyping, and workplace ergonomics.</p></section>
 <footer class="footer"><span>Manohar Golleru · University at Buffalo</span>
 <div><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV (PDF)</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn</a></div></footer>
 </main>
