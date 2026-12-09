@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Human factors research and engineering by Manohar Golleru.">
 <meta name="theme-color" content="#14231e">
-<title>Compact language models | Manohar Golleru</title>
+<title>Keeping DEAN’s suggestions fast and local | Manohar Golleru</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 
@@ -33,9 +33,76 @@
 <div class="rail-links"><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">LinkedIn</a></div>
 </aside>
 <main class="main" id="main" tabindex="-1">
-<header class="case-hero"><p class="kicker">Applied AI · Model evaluation</p><h1>Do the suggestions still mean what the speaker means?</h1><p class="lead">A fluent suggestion can still reverse who did something, confuse who owns an item, or turn an unselected draft into a commitment. I built a training and evaluation pipeline to check whether small language models preserve those distinctions in assistive conversations.</p>
-<dl class="facts"><div><dt>My role</dt><dd>Built the training, distillation, and offline evaluation pipeline</dd></div><div><dt>Evidence</dt><dd>Offline experiments and runnable demo</dd></div></dl></header><div class="method-strip" aria-label="Evaluation sequence"><span>Teacher examples</span><span>Compact model tuning</span><span>Matched role checks</span><span>Decision criteria</span></div><section class="case-section"><h2>Training and evaluation</h2><div><p>I explored teacher distillation and LoRA fine-tuning on compact Liquid Foundation Models (LFM). In one matched experiment, I compared repeated versus varied ways of asking the same underlying question. I evaluated both directions of mirrored role pairs and examined replies and follow-up questions separately.</p></div></section><section class="case-section"><h2>What changed</h2><div><p>The varied-query R11 tuning improved reply and mirrored-role checks across three model-based reviews. Useful follow-up questions and complete role pairs still missed the criteria set before evaluation. Exact rates depend on reviewer judgment and adjudication remains pending.</p>
-<dl class="decision-summary"><div><dt>Useful replies</dt><dd>Improved across all three reviews</dd></div><div><dt>Follow-up questions and complete role pairs</dt><dd>Missed the criteria for advancing</dd></div><div><dt>Development decision</dt><dd>Moved to a Gemma E4B baseline</dd></div></dl></div></section><section class="case-section"><h2>What I did next</h2><div><p>I moved to Gemma E4B as a new baseline for the next iteration and evaluated generation timing separately. Generation timing measures model response time. Conversation timing also includes human review and selection.</p></div></section><section class="demo-callout"><div><p class="kicker">Runnable example</p><h2>When should an agent hold a suggestion?</h2><p>Run a forward-all policy and a context-checking rule on 16 synthetic cases. Inspect every decision, including actor, ownership, commitment, and selection errors.</p></div><a class="button primary" href="action-eval/index.html">Run the evaluation <span aria-hidden="true">↗</span></a></section><section class="case-section"><h2>When should an assistant ask?</h2><div><p>A separate fictional demo compares three clarification rules and shows how the cost of guessing changes the decision. <a href="clarification-demo.html">Try the clarification demo ↗</a></p></div></section><section class="case-section"><h2>Related project</h2><div><p><a class="" href="dean.html">Project Converse / DEAN</a> describes the team’s AAC interface and field study. This case covers my separate offline work.</p></div></section><div class="case-pager"><a href="index.html#work">← All projects</a><a href="partner-display.html">AAC partner display →</a></div>
+<header class="case-hero compact-hero">
+  <p class="kicker">Project Converse · Inference and evaluation</p>
+  <h1>Keeping DEAN’s suggestions <em>fast and local</em></h1>
+  <p class="lead">DEAN offers people who use speech-generating devices short replies and follow-up questions they can choose, edit, or ignore. I wanted those choices to arrive while they were still relevant, with more control over where sensitive conversation history was processed.</p>
+  <dl class="facts">
+    <div><dt>My work</dt><dd>Model screening, evaluation design, teacher distillation, LoRA fine-tuning, and T4 serving tests</dd></div>
+    <div><dt>Decision</dt><dd>Retained quantized Gemma 4 E4B as the working local baseline</dd></div>
+  </dl>
+</header>
+
+<figure class="compact-flow">
+  <ol aria-label="How a DEAN suggestion reaches the speaker">
+    <li><strong>Listen</strong><span>The partner takes a turn.</span></li>
+    <li><strong>Offer</strong><span>DEAN shows a reply and a follow-up as separate choices.</span></li>
+    <li><strong>Choose</strong><span>The speaker can select, edit, or skip either suggestion.</span></li>
+  </ol>
+  <figcaption>A suggestion enters conversation history only after the speaker chooses or edits it and uses it.</figcaption>
+</figure>
+
+<section class="case-section">
+  <h2>Why I looked for smaller models</h2>
+  <div>
+    <p>Groq-hosted inference gave us fast drafts while we were building DEAN. The suggestions can draw on personal history and recent turns, so I wanted the generation service to run under our control and rely less on a third-party inference API.</p>
+    <p>The available serving hardware was one NVIDIA T4. Model weights and the working context had to fit in its GPU memory. Its memory bandwidth mattered for generation speed, and the interface needed a <em>complete, usable choice</em> quickly enough to give the person time to read and respond. Those constraints made compact models worth trying.</p>
+  </div>
+</section>
+
+<section class="case-section">
+  <h2>What broke in conversation</h2>
+  <div>
+    <p>I screened several model families. An earlier quantized LFM configuration met my decode-speed goal on its test workload. Even fast drafts could give the partner’s action to the speaker, treat something that might happen as settled, or write a question that assumed an unspoken reply had already been said. Valid structure and natural phrasing could hide those mistakes.</p>
+    <p>I built evaluations around turns and speaker perspective. I changed one condition at a time, including who spoke, who did or owned something, when an event happened, and whether an instruction allowed a detail to be shared. I assessed reply and follow-up independently, including whether each made sense if the speaker chose it on its own.</p>
+  </div>
+</section>
+
+<figure class="compact-pair" aria-labelledby="compact-pair-title">
+  <div class="compact-pair-intro">
+    <p class="kicker">Fictional example · Matched role test</p>
+    <h2 id="compact-pair-title">Same question, different actor.</h2>
+    <p>Partner asks: “Who returned the book?” The correct reply changes when we swap who did it.</p>
+  </div>
+  <div class="compact-pair-grid">
+    <div><p class="kicker">Speaker returned it</p><p>Riley is speaking. Riley returned the book.</p><blockquote>“I returned it.”</blockquote></div>
+    <div><p class="kicker">Partner returned it</p><p>Riley is speaking. Riley’s partner returned the book.</p><blockquote>“You returned it.”</blockquote></div>
+  </div>
+  <figcaption>These are expected answers for the fictional example. If both cases get “I returned it,” the second answer puts the partner’s action in the speaker’s mouth. In the evaluation, a complete role pair required a useful response in both directions.</figcaption>
+</figure>
+
+<section class="case-section">
+  <h2>What training improved</h2>
+  <div>
+    <p>Over roughly two months of iteration, I tried several compact models and spent much of the training work on LFM2.5. I used teacher-generated examples for distillation and trained successive LoRA checkpoints. In one matched R11 experiment I compared repeating a query with varying how the same query was phrased.</p>
+    <p>The varied-query checkpoint produced more useful replies and passed more complete role pairs in all three model-based reviews. Useful independent questions and complete role pairs still fell short of the bar I’d set before evaluation. Gains on several checks were real, and consequential meaning errors persisted.</p>
+  </div>
+</section>
+
+<section class="case-section compact-decision">
+  <h2>Why I kept Gemma</h2>
+  <div>
+    <p>I stopped pursuing LFM as the serving choice for this iteration and returned to the quantized Gemma 4 E4B configuration I had already tested. It offered a more useful quality and speed balance for the current prototype. The LFM experiments stayed valuable because they showed which errors a fluent draft can conceal.</p>
+    <p>On the T4 I timed a complete reply and follow-up from the inference request, tracking prepared and uncached requests separately. That timer covers the model service. The speaker still has to see the options and decide what to say. The hosted and local runs served different engineering purposes and did not establish speed parity.</p>
+    <p><a href="https://huggingface.co/google/gemma-4-E4B-it">Gemma 4 E4B model card</a> · <a href="https://www.nvidia.com/en-us/data-center/tesla-t4/">NVIDIA T4 specifications</a></p>
+  </div>
+</section>
+
+<section class="demo-callout compact-demo">
+  <div><p class="kicker">Companion demo · Fictional inputs and scripted rules</p><h2>Try a matched comparison</h2><p>Change an actor, owner, or recorded choice and see how two deterministic policies respond. This public demo illustrates the test pattern used in the case.</p></div>
+  <a class="button primary" href="action-eval/index.html">Run the synthetic demo <span aria-hidden="true">↗</span></a>
+</section>
+<div class="case-pager"><a href="index.html#work">← All projects</a><a href="partner-display.html">AAC partner display →</a></div>
 <footer class="footer"><span>Manohar Golleru · University at Buffalo</span>
 <div><a class="" href="https://manohargolleru.github.io/Profile/assets/CV.pdf">CV (PDF)</a><a class="" href="https://github.com/ManoharGolleru">GitHub</a><a class="" href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn</a></div></footer>
 </main>
