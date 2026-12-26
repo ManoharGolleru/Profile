@@ -17,11 +17,16 @@
 <main id="main" tabindex="-1">
 <header class="opener"><div><p class="kicker">Partner-facing displays</p><h1>Letting a partner <em>see the draft.</em></h1><p class="lead">When someone types “Turn ri…” on a speech-generating device, should their partner see it? In my master’s thesis, I added a second screen and studied the conversation on both sides of the device.</p></div>
 <figure class="art" style="view-transition-name:art-partner"><img src="assets/partner.svg" width="960" height="660" alt="Two screens show the unfinished instruction Turn ri… on a wayfinding map." loading="eager"><figcaption>Illustrated wayfinding task</figcaption></figure></header>
-<dl class="credits"><div><dt>My role</dt><dd>Master’s researcher · Study design, video coding and analysis</dd></div><div><dt>Tools &amp; methods</dt><dd>Wayfinding tasks, ELAN, questionnaires and interviews</dd></div><div><dt>Outcome</dt><dd>Two-pair comparison and a <a href="#papers">first-author HFES talk</a></dd></div></dl>
+<dl class="credits"><div><dt>My role</dt><dd>Master’s researcher · Study design, video coding and analysis</dd></div><div><dt>Tools &amp; methods</dt><dd>Wayfinding tasks, ELAN, questionnaires and interviews</dd></div><div><dt>Outcome</dt><dd>Both pairs shared attention to the device more often with the second screen. <a href="#papers">First-author HFES talk ↗</a></dd></div></dl>
 <nav class="jump" aria-label="In this project"><a href="#example">Try the task ↓</a><a href="#methods">Study design ↓</a><a href="#observations">Findings ↓</a><a href="#papers">Research ↓</a></nav>
 <div id="example">
 <section class="story-exhibit" aria-labelledby="story-title">
       <div class="exhibit-heading"><div><p class="eyebrow">Interactive illustration · Fictional route and dialogue</p><h3 id="story-title">Follow the same route with two different displays.</h3></div><button class="button story-next" id="story-next" type="button" hidden>Next moment</button></div>
+      <fieldset id="story-step" class="timeline"><legend class="sr-only">Moment in the conversation</legend>
+        <label><input type="radio" name="story" value="compose" checked><span>Compose</span></label>
+        <label><input type="radio" name="story" value="respond"><span>Respond</span></label>
+        <label><input type="radio" name="story" value="confirm"><span>Confirm</span></label>
+      </fieldset>
       <div class="story-stage" id="story-stage" data-stage="compose">
         <div class="map-paper"><canvas id="story-map" class="story-map" aria-hidden="true"></canvas></div>
         <div class="story-readout">
@@ -32,11 +37,6 @@
           </div>
         </div>
       </div>
-      <fieldset id="story-step" class="timeline"><legend class="sr-only">Moment in the conversation</legend>
-        <label><input type="radio" name="story" value="compose" checked><span>Compose</span></label>
-        <label><input type="radio" name="story" value="respond"><span>Respond</span></label>
-        <label><input type="radio" name="story" value="confirm"><span>Confirm</span></label>
-      </fieldset>
       <p id="story-status" class="sr-only" role="status" aria-atomic="true"></p>
       <noscript><p>The first moment is shown above. Enable JavaScript to step through the turn.</p></noscript>
     </section></div>

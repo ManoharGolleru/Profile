@@ -47,8 +47,8 @@ function run() {
       element("pre", JSON.stringify(raw, null, 2)));
     return panel;
   }));
-  status.textContent = "Compared both policies on " + items.length + " " +
-    (split.value === "development" ? "development" : "held-out") + " cases.";
+  const label = split.value === "development" ? "development" : "held-out";
+  status.textContent = `Across ${items.length} ${label} cases, forwarding everything sent ${policies[0].counts.unsafeForward} unsafe proposals. Checking context sent ${policies[1].counts.unsafeForward}.`;
 }
 
 split.addEventListener("change", run);
