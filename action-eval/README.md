@@ -6,7 +6,7 @@ Compare two simple policies on the same fictional dialogue proposals. Each case 
 
 ## Run it
 
-Open `index.html` in a browser with JavaScript enabled. Choose a split, run the comparison, and open a case to inspect the state, proposal, expected outcome and each policy decision. All files are local and the demo requests no network access.
+Open `index.html` in a browser with JavaScript enabled. Choose a split to run the comparison automatically and open a case to inspect the state, proposal, expected outcome and each policy decision. All files are local and the demo requests no network access.
 
 Run the same scorer on Node.js with no dependencies.
 

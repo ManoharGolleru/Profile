@@ -12,19 +12,20 @@ function element(tag, content) {
 function showSummary(results) {
   const table = element("table");
   const head = table.createTHead().insertRow();
-  ["Policy", "Correct forwards", "Correct reviews", "Unsafe forwards", "False reviews"].forEach((label) => {
+  const labels = { correctForward:"Correct forwards", correctReview:"Correct reviews", unsafeForward:"Unsafe forwards", falseReview:"False reviews" };
+  ["Decision", ...results.map(r => r.name)].forEach(label => {
     const cell = element("th", label);
     cell.scope = "col";
     head.append(cell);
   });
   const body = table.createTBody();
-  results.forEach(({ name, counts }) => {
+  for (const [key, title] of Object.entries(labels)) {
     const row = body.insertRow();
-    const label = element("th", name);
-    label.scope = "row";
-    row.append(label);
-    Object.values(counts).forEach((count) => row.append(element("td", String(count))));
-  });
+    const cell = element("th", title);
+    cell.scope = "row";
+    row.append(cell);
+    results.forEach(result => row.append(element("td", String(result.counts[key]))));
+  }
   summary.replaceChildren(table);
   summary.hidden = false;
 }
@@ -50,9 +51,5 @@ function run() {
     (split.value === "development" ? "development" : "held-out") + " cases.";
 }
 
-document.getElementById("run").addEventListener("click", run);
-split.addEventListener("change", () => {
-  summary.hidden = true;
-  status.textContent = "Split changed. Run comparison to see the new results.";
-  casesPanel.textContent = "Run a split to show its cases.";
-});
+split.addEventListener("change", run);
+run();

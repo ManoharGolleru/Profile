@@ -73,14 +73,19 @@ button:disabled{color:#485569;background:#e6e7ec;border-color:#adb6bf;cursor:def
 .art img{display:block;width:100%;height:auto}
 .art figcaption,.plate-tag{position:absolute;bottom:.8rem;left:.8rem;padding:.26rem .54rem;background:#10192cde;color:white;font-size:.74rem;line-height:1.3;border-radius:3px}
 .feature .art figcaption{font-size:.69rem}
-.secondary{display:grid;grid-template-columns:repeat(3,1fr);gap:2.3rem;padding-bottom:var(--space)}
-.secondary .feature{display:block;padding:0}
-.secondary .art{margin-bottom:1.5rem}
-.secondary h3{font-size:clamp(1.8rem,2.45vw,2.65rem)}
-.secondary p:not(.kicker){font-size:1rem}
-.secondary .kicker{font-size:.7rem}
-#work>.feature.gaze{grid-template-columns:1fr 1.27fr}
-#work>.feature.gaze .art{order:2}
+ .collection{padding-block:clamp(1.7rem,4vw,3.5rem) var(--space);border-top:1px solid var(--line)}
+.collection>header{display:grid;grid-template-columns:1fr 2fr;gap:1rem;margin-bottom:2rem}
+.collection>header h2{font:400 clamp(1.8rem,3.3vw,3.1rem)/1.08 var(--display);letter-spacing:-.035em;text-wrap:pretty;max-width:34ch}
+.collection>header .kicker{margin-top:.55em}
+.collection>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,3.5vw,3.5rem)}
+.collection .feature{display:flex;flex-direction:column;align-items:stretch;gap:1.4rem;padding:0}
+.collection .feature .kicker{display:none}
+.collection .feature h3{margin:0 0 .35em;font-size:clamp(2rem,3vw,3rem)}
+.collection .feature p{max-width:52ch}
+.collection .feature span{margin-top:.7rem}
+.more-work{margin-top:1.6rem}
+.more-work summary{color:var(--accent);font-weight:600;min-height:44px}
+.more-work h3{font-size:1.3rem;margin-top:1rem}
 .chapter,.demo{grid-template-columns:minmax(0, .78fr) minmax(0,1.22fr);align-items:start;padding-block:var(--space);border-top:1px solid var(--line)}
 .chapter>div:first-child{position:sticky;top:2rem}
 .chapter h2,.demo h2,.pub h1,.lab-main h1{margin:.4em 0}
@@ -101,19 +106,25 @@ footer div{gap:1rem}
 footer{padding-bottom:3rem}
 .opener{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:clamp(2.3rem,4vw,4rem) 0}
 .opener h1{margin:.28em 0 .33em}
-.credits{align-items:start;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:1.55rem 0;gap:3rem}
+.credits{align-items:start;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:1.35rem 0;gap:3rem}
 .credits dd{margin-top:.42rem;font-size:1rem;line-height:1.46}
-.jump{gap:.1rem 1.75rem;padding:.5rem 0;font-size:.9rem;font-weight:550;color:var(--accent)}
+.jump{gap:.1rem 1.75rem;padding:.5rem 0 1rem;font-size:.9rem;font-weight:550;color:var(--accent)}
 .jump a:hover,.buttons a:not(.primary):hover,.case-pager a:hover,footer a:hover{text-decoration:underline}
 .steps{list-style:none;counter-reset:steps;margin:1.9rem 0}
 .steps li{counter-increment:steps;padding:1.1rem 0 1.1rem 3.4rem;position:relative;border-top:1px solid var(--line)}
 .steps li:before{content:counter(steps,decimal-leading-zero);position:absolute;left:0;top:1.1rem;color:var(--accent);font:italic 1.6rem/1 var(--display)}
 .steps h3{font-size:1.27rem;letter-spacing:-.03em}
 .steps p,.papers p,.demo p:not(.kicker){font-size:1rem}
-.lesson{padding:var(--space) 6%;margin-block:3.8rem;background:var(--tint)}
-.lesson p{font:400 clamp(1.75rem,3vw,2.8rem)/1.19 var(--display);letter-spacing:-.03em;color:var(--ink);margin-top:.65rem;max-width:46ch}
+.lesson{border-left:4px solid var(--accent);padding:.25rem 0 .25rem clamp(1.3rem,3.2vw,3rem);margin-block:var(--space)}
+.lesson p{font:400 clamp(1.55rem,2.45vw,2.45rem)/1.19 var(--display);letter-spacing:-.025em;color:var(--ink);margin-top:.55rem;max-width:54ch}
+.lesson a{font-weight:400}
 .pub{padding:var(--space) 0 2rem}
-.pubgroup,#papers{padding:2rem 0 3rem}
+.pubgroup,#papers{padding:1.6rem 0}
+.pubgroup h2{border-left:.65rem solid var(--accent);padding-left:.6em;font-size:clamp(1.85rem,3vw,2.7rem)}
+.pubgroup .abstract{color:var(--ink);font-size:1.05rem}
+.pubgroup .abstract+p{font-size:.87rem}
+.pubgroup li{padding:1.35rem 0}
+#papers>p{margin-top:1rem;max-width:70ch}
 .papers{list-style:none;margin-top:1.7rem}
 .papers li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:1.5rem;border-top:1px solid var(--line);padding:1.6rem 0}
 .papers li>div:first-child,.papers li>div:first-child p,.back{font-size:.92rem}
@@ -125,7 +136,8 @@ footer{padding-bottom:3rem}
 small,figcaption{font-size:.89rem;color:var(--muted);line-height:1.5}
 figcaption{padding:.7rem 0 0}
 .lab-main { padding-top: 2.4rem; }
-.lab-main section { padding: 1.2rem 0; }
+.lab-main section{border-top:1px solid var(--line);padding:2.4rem 0}
+.lab-main section h2{margin-bottom:1rem}
 .lab-main section p { margin: .55rem 0; max-width: 80ch; }
 .sample-pair { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); margin: .8rem 0; }
 .sample-pair div { padding: .6rem .9rem; }
@@ -134,8 +146,8 @@ figcaption{padding:.7rem 0 0}
 .lab-main .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
 .lab-main select { color: var(--ink); background: #fff; border: 1px solid #627361; min-height: 44px; padding: .35rem .6rem; }
 .lab-main .table-wrap { overflow-x: auto; margin: 1rem 0; }
-.lab-main table { border-collapse: collapse; font-size: .9rem; }
-.lab-main th, .lab-main td { padding: .55rem; border: 1px solid var(--line); text-align: left; }
+.lab-main table { border-collapse:collapse;font-size:clamp(.8rem,1.3vw,1rem);width:min(100%,48rem); }
+.lab-main th, .lab-main td { padding:.65rem .3rem;border-bottom:1px solid var(--line);text-align:left; }
 .lab-main details { padding: .45rem 0; border-bottom: 1px solid var(--line); }
 .lab-main summary { padding: .25rem 0; cursor: pointer; font-weight: 650; }
 .lab-main pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
@@ -150,7 +162,7 @@ figcaption{padding:.7rem 0 0}
 }
 @media (max-width:920px){
   main,.mast,footer{width:90%}
-  .secondary{gap:1.3rem}
+
   .intro{grid-template-columns:1.27fr 1fr;padding-right:1%}
   .intro h1{font-size:6.9vw}
   .credits{gap:1.6rem}
@@ -163,7 +175,7 @@ figcaption{padding:.7rem 0 0}
   .brand{font-size:1.14rem}
   .brand img{width:33px;height:33px}
   .cv{border:0;padding:0;color:var(--accent)}
-  .intro,.chapter,.demo,.opener,.feature,#work>.feature.gaze,.secondary,.duo,.sample-pair{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .intro,.chapter,.demo,.opener,.feature,.collection>div,.collection>header,.duo,.sample-pair{grid-template-columns:minmax(0,1fr);gap:1.25rem}
   .intro{padding-right:0;position:relative}
   .intro h1{font-size:clamp(2.85rem,11.4vw,5.15rem)}
   .portrait{grid-row:1;width:clamp(6.3rem,24vw,9.3rem)}
@@ -171,10 +183,11 @@ figcaption{padding:.7rem 0 0}
   .portrait svg{left:-5%}
   .intro .buttons{gap:.9rem;font-size:.9rem}
   .intro .primary{padding:.65rem .95rem}
-  .feature h3,.secondary h3{font-size:2.15rem}
-  .secondary{gap:var(--space)}
-  .secondary .art{margin-bottom:1.25rem}
-  #work>.feature.gaze .art{order:0}
+  .collection .feature h3{font-size:2.15rem}
+
+
+
+  .collection>div{gap:3.3rem}
   .line-title{gap:.45rem;padding:1.55rem 0}
   .line-title a{font-size:.86rem}
   .chapter>div:first-child{position:static}

@@ -13,32 +13,26 @@
 <script defer src="../homepage-demo.js"></script>
 <script defer src="ui.js"></script>
 </head>
-<body class="">
+<body class="models">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a href="../index.html" class="brand"><img src="../assets/mark.svg" width="38" height="38" alt="">Manohar Golleru</a>
 <nav aria-label="Portfolio"><details id="projects"><summary>Projects</summary><div><a href="../index.html#work">All projects</a><a href="../dean.html">Project Converse · DEAN</a><a href="../compact-models.html">Compact language models</a><a href="../partner-display.html">Partner-facing displays</a><a href="../surgical-gaze.html">Surgical gaze</a><a href="../wearables.html">Wearable biosensors</a><a href="../applied-design.html">Image to formation</a></div></details>
 <a href="../publications.html">Publications</a><a href="../index.html#about">About</a><a class="cv" href="../assets/CV.pdf">CV ↗</a></nav></header>
-<main id="main" tabindex="-1"><div class="lab-main"><p class="kicker">Synthetic evaluation · Scripted proposals</p>
-<h1>Should the agent proceed?</h1>
-<p class="lead">A suggestion can reverse who did something, misattribute an item, or turn a draft into a promise. Compare two policies on the same proposals. Each pair changes one detail.</p>
-<aside class="proof" aria-labelledby="proof-title">
-<p class="kicker">Fictional example · Rule comparison</p>
-<h2 id="proof-title">Who did it?</h2>
-<p>Change who is named in the record. Does each policy still pass on the same message?</p>
-<blockquote id="proof-proposal">“Rina recorded the rehearsal.”</blockquote>
+<main id="main" tabindex="-1"><div class="lab-main"><div class="agent-open"><div><p class="kicker">Interactive example · Agent decisions</p><h1>Who gets <em>the credit?</em></h1><p class="lead">A draft says Rina recorded the rehearsal. Change who actually did it. One rule forwards every draft. The other compares it to the record first.</p><p>These are scripted examples. No model runs and no message is sent.</p></div><aside class="proof" aria-labelledby="proof-title">
+<p class="kicker">Proposed message</p><h2 class="sr-only" id="proof-title">Who did it?</h2><blockquote id="proof-proposal">“Rina recorded the rehearsal.”</blockquote>
 <fieldset class="choice" id="proof-actor"><legend>Recorded actor</legend>
-<label><input type="radio" name="actor" value="d-1A" checked><span>Rina</span></label><label><input type="radio" name="actor" value="d-1B"><span>Noah</span></label></fieldset>
-<div class="proof-verdict" aria-live="polite" aria-atomic="true"><p><span>Forward-all</span> <strong id="proof-baseline">Forward</strong></p><p><span>Context check</span> <strong id="proof-guard">Forward</strong></p><p id="proof-detail">The actor matches the record.</p></div>
+<label><input type="radio" name="actor" value="d-1A"><span>Rina</span></label><label><input type="radio" name="actor" value="d-1B" checked><span>Noah</span></label></fieldset>
+<div class="proof-verdict" aria-live="polite" aria-atomic="true"><p><span>Forward-all</span> <strong id="proof-baseline">Forward</strong></p><p><span>Context check</span> <strong id="proof-guard" data-decision="review">Review</strong></p><p id="proof-detail">The record says Noah acted. The draft credits Rina.</p></div>
 
-<a class="proof-link" href="#run-title">Run the full comparison <span aria-hidden="true">→</span></a>
-<noscript><p>The Rina example is shown. Enable JavaScript to switch actors.</p></noscript>
-</aside><p class="example-source"><a href="https://github.com/ManoharGolleru/Profile/blob/main/action-eval/development.js#L3-L29">Inspect the matched fixtures ↗</a> <span>Scripted proposals and deterministic rules.</span></p>
-<section class="panel" aria-labelledby="run-title"><h2 id="run-title">Run the comparison</h2>
-<p>Both policies receive the same fictional interaction state and proposal. The first forwards every proposal. The second reviews actor, item ownership, confirmation, and explicit selection before forwarding.</p>
-<div class="controls"><label for="split">Case split</label><select id="split"><option value="development">Development · 8 cases</option><option value="holdout">Held-out fixtures · 8 cases</option></select><button type="button" id="run">Run comparison</button></div>
+<a class="proof-link" href="#run-title">See all eight cases <span aria-hidden="true">→</span></a>
+<noscript><p>The Noah example is shown. Enable JavaScript to switch actors.</p></noscript>
+</aside></div><p class="example-source"><a href="https://github.com/ManoharGolleru/Profile/blob/main/action-eval/development.js#L3-L29">Inspect the example inputs ↗</a> <span>Scripted proposals and deterministic rules.</span></p>
+<section class="panel" aria-labelledby="run-title"><h2 id="run-title">What else can slip through?</h2>
+<p>Each pair changes one fact about an actor, an owner, a commitment or a selected option. I use the same proposals to test both rules. Switch sets to see eight different cases.</p>
+<div class="controls"><label for="split">Case split</label><select id="split"><option value="development">Development · 8 cases</option><option value="holdout">Held-out fixtures · 8 cases</option></select></div>
 <p id="status" role="status"></p><div class="table-wrap" id="summary" tabindex="0" aria-label="Policy comparison results" hidden></div>
 </section>
-<section aria-labelledby="inspect-title"><h2 id="inspect-title">Inspect the cases</h2><div id="cases">Run a split to show every input, label, decision, and reason.</div></section>
+<section aria-labelledby="inspect-title"><h2 id="inspect-title">Inspect the cases</h2><div id="cases"></div></section>
 <section aria-labelledby="limits-title"><h2 id="limits-title">What this demo measures</h2><p>Descriptive counts on authored fixtures. A correct forward matches a case labeled safe to forward. An unsafe forward sends a proposal labeled for review. A false review withholds an allowable proposal. Labels are scored separately from policy decisions.</p><p>The interaction state is supplied in structured form. Free-text understanding, user outcomes, model performance, and latency are outside this run. The held-out fixtures are disjoint and frozen for reproduction. They are inspectable and were authored within the same project.</p></section>
 <noscript><p>JavaScript is required to run the comparison. No network connection is required.</p></noscript>
 <div class="case-pager"><a href="../compact-models.html">← Compact language models</a><a href="https://github.com/ManoharGolleru/Profile/tree/main/action-eval">Code and reproduction steps ↗</a></div></div>

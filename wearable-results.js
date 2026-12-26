@@ -1,29 +1,28 @@
-const outcomePicker = document.querySelector('#outcome');
-const bars = [...document.querySelectorAll('.meter-row')];
-const outcomeName = document.querySelector('#chart-outcome');
-const finding = document.querySelector('#chart-note');
-
-// XGBoost accuracy percentages from Tables 4 and 5 of the HICSS paper.
-const publishedResults = {
-  brac: {
-    name: 'Breath-alcohol threshold',
-    accuracy: [79, 67, 80],
-    finding: 'Combining accelerometry and other features gave the highest accuracy against the breath-alcohol outcome.'
-  },
-  sfst: {
-    name: 'Field sobriety',
-    accuracy: [78, 67, 74],
-    finding: 'Accelerometry alone gave the highest accuracy against the field-sobriety outcome.'
-  }
+// HICSS 2026, Tables 4 and 5. Rows follow movement, non-movement, combined.
+const metric = document.querySelector('#metric');
+const figures = document.querySelectorAll('#alcohol .study-chart');
+const accuracy = [...figures].map(figure =>
+  [...figure.querySelectorAll('.study-bar strong')].map(node => parseFloat(node.textContent))
+);
+const results = {
+  accuracy: { values: accuracy, note: 'Accuracy counts all correctly classified windows.' },
+  sensitivity: { values: [[77,60,78],[64.2,35.4,51.9]], note: 'Sensitivity asks how often the model detected positive windows. Movement alone detected 64.2% for field sobriety.' },
+  specificity: { values: [[81,72,81],[85.6,83.6,84.7]], note: 'Specificity asks how often the model correctly identified negative windows. Movement and combined features tied for breath alcohol.' }
 };
-
-outcomePicker.addEventListener('change', () => {
-  const result = publishedResults[outcomePicker.querySelector(':checked').value];
-  outcomeName.textContent = result.name;
-  finding.textContent = result.finding;
-  bars.forEach((row, index) => {
-    const displayValue = result.accuracy[index] + '%';
-    row.querySelector('i').style.setProperty('--value', displayValue);
-    row.querySelector('strong').textContent = displayValue;
+function showMetric() {
+  const key = metric.querySelector(':checked').value;
+  const { values, note } = results[key];
+  figures.forEach((figure, study) => {
+    figure.querySelector('.study-units').textContent = 'XGBoost ' + key;
+    figure.querySelector('figcaption').hidden = key !== 'accuracy';
+    figure.querySelectorAll('.study-bar').forEach((row, index) => {
+      const percent = values[study][index] + '%';
+      row.querySelector('strong').textContent = percent;
+      row.querySelector('i').style.setProperty('--fill', percent);
+    });
   });
-});
+  document.querySelector('#metric-note').textContent = note;
+}
+metric.hidden = false;
+metric.addEventListener('change', showMetric);
+showMetric();

@@ -14,58 +14,62 @@
 <header class="mast"><a href="index.html" class="brand"><img src="assets/mark.svg" width="38" height="38" alt="">Manohar Golleru</a>
 <nav aria-label="Portfolio"><details id="projects"><summary>Projects</summary><div><a href="index.html#work">All projects</a><a href="dean.html">Project Converse · DEAN</a><a href="compact-models.html" aria-current="page">Compact language models</a><a href="partner-display.html">Partner-facing displays</a><a href="surgical-gaze.html">Surgical gaze</a><a href="wearables.html">Wearable biosensors</a><a href="applied-design.html">Image to formation</a></div></details>
 <a href="publications.html">Publications</a><a href="index.html#about">About</a><a class="cv" href="assets/CV.pdf">CV ↗</a></nav></header>
-<main id="main" tabindex="-1"><header class="opener"><div><p class="kicker">02 &nbsp; / &nbsp; Compact language models</p><h1>Can a small model keep up with a conversation?</h1><p class="lead">I built evaluations that could catch a fluent answer in the wrong person’s voice. Then I used them to decide when to stop fine-tuning.</p></div><figure class="art" style="view-transition-name:art-models"><img src="assets/models.svg" width="960" height="660" alt="The same event from two perspectives, I returned it and You returned it." loading="eager"><figcaption>Fictional role swap</figcaption></figure></header>
-<dl class="credits"><div><dt>My role</dt><dd>Independent model screening, training, evaluation and serving</dd></div><div><dt>Tools &amp; methods</dt><dd>Teacher distillation, LoRA, quantization, NVIDIA T4</dd></div><div><dt>What came out of it</dt><dd>I retained <a href="#results">quantized Gemma 4 E4B</a> for the local prototype.</dd></div></dl>
-<nav class="jump" aria-label="In this project"><a href="#background">Constraints ↓</a><a href="#evaluation-design">Test design ↓</a><a href="#results">Results ↓</a><a href="#model-map">21 configurations ↓</a></nav>
-<section id="background" class="chapter"><div><p class="kicker">Project Converse · Two months of experiments</p><h2>A private reply, on a deadline.</h2></div><div><p>DEAN draws on personal details to suggest what someone might say. I wanted to keep that context under our control while approaching the responsiveness of hosted inference through Groq.</p><p>I had one NVIDIA T4. Its memory and bandwidth narrowed the field. My target was a useful reply and follow-up in under half a second, end to end. Smaller models could still fail a very ordinary test.</p></div></section>
-<div class="model-case"><section class="model-brief" aria-label="Project requirements and decision">
-  <div class="model-migration"><span class="kicker">Serving transition</span><strong>Groq API <span aria-hidden="true">→</span><span class="sr-only"> to </span> one NVIDIA T4</strong><span>Reduce dependence on hosted generation for personal context.</span></div>
-  <div><span class="kicker">GPU budget</span><strong>16 GB</strong><span>VRAM · 320+ GB/s bandwidth</span></div>
-  <div><span class="kicker">Latency requirement</span><strong>Complete first pair</strong><span>Target under 500 ms end to end</span></div>
-  <div class="model-keep"><span class="kicker">Working local baseline</span><strong>Gemma 4 E4B</strong><span>Retained quantized configuration</span></div>
-</section>
-
+<main id="main" tabindex="-1">
+<header class="opener"><div><p class="kicker">Compact language models</p><h1>Keeping replies fast <em>and faithful.</em></h1><p class="lead">A reply in DEAN can draw on someone’s personal history. I wanted to keep generation on a server we controlled and still offer a choice before the conversation moved on. That meant balancing speed, memory and meaning on a single GPU.</p></div>
+<figure class="art" style="view-transition-name:art-models"><img src="assets/models.svg" width="960" height="660" alt="The same event from two perspectives, I returned it and You returned it." loading="eager"><figcaption>Fictional role swap</figcaption></figure></header>
+<dl class="credits"><div><dt>My role</dt><dd>I designed the evaluations, screened models, distilled and fine-tuned LFM, and tested local inference.</dd></div><div><dt>Tools &amp; methods</dt><dd>One NVIDIA T4 · LoRA · Teacher distillation · Quantized inference with llama.cpp</dd></div><div><dt>Outcome</dt><dd>I kept quantized Gemma 4 E4B for the prototype after two months of experiments.</dd></div></dl>
+<nav class="jump" aria-label="In this project"><a href="#background">Why LFM ↓</a><a href="#evaluation-design">Failure modes ↓</a><a href="#results">Tuning ↓</a><a href="#matched">Gemma vs Spark ↓</a><a href="#model-map">21 configurations ↓</a></nav>
+<section id="background" class="chapter"><div><p class="kicker">Project Converse · Local inference</p><h2>Why try a 1.2B model?</h2></div><div>
+<p>In <a href="dean.html">DEAN</a>, the speaker can choose a reply or ask a question. Groq’s hosted service set my reference for speed. Locally, I wanted both options on screen in under half a second. The T4 had 16 GB of memory and about 320 GB/s of memory bandwidth.</p>
+<p>Gemma already wrote useful suggestions without custom tuning. LFM2.5-1.2B Instruct had a smaller footprint and the potential to respond faster. Could I teach it the conversational skills that made the larger model worth running?</p></div></section>
+<div class="model-case">
 <figure class="model-example" aria-label="Fictional matched role-swap test">
-  <div class="model-example-intro"><p class="kicker">Fictional evaluation example</p><h2>“Who returned the book?”</h2></div>
+  <div class="model-example-intro"><p class="kicker">One fact changes · Fictional example</p><h2>“Who returned the book?”</h2></div>
   <div><span>Speaker returned it</span><strong>“<em>I</em> returned it.”</strong></div>
   <div><span>Partner returned it</span><strong>“<em>You</em> returned it.”</strong></div>
 </figure>
 
 <section class="model-section method-board" id="evaluation-design">
-  <header class="model-section-head"><div><p class="kicker">Evaluation design</p><h2>How I tested conversation</h2></div><p>I wrote fictional scenarios around one change at a time. A role pair passed only when both directions were useful.</p></header>
+  
+<header class="model-section-head"><div><p class="kicker">Evaluation design</p><h2>How I tested conversation</h2></div><p>I wrote fictional scenarios, changing one fact at a time. A role pair passed only when both directions were useful.</p></header>
   <ol class="method-sequence" aria-label="How evaluation scenarios were constructed">
     <li><b>Build the context</b><span>Persona, spoken history, partner’s latest turn, and the speaker’s instructions.</span></li>
     <li><b>Change one fact</b><span>Swap an actor or owner, change a deadline, or mark a draft selected versus unselected.</span></li>
     <li><b>Score each choice</b><span>Check the reply and follow-up separately. Keep meaning, usefulness, and format distinct.</span></li>
   </ol>
 
-  <dl class="method-domains">
-      <div><dt>Who did or said it?</dt><dd>Speaker, actor, recipient, owner, temporary holder, and source of quoted claims.</dd></div>
-      <div><dt>What is true now?</dt><dd>Event order, deadlines, corrections, conditional permission, and negation.</dd></div>
-      <div><dt>What may be said?</dt><dd>Private instructions, permitted disclosure, requested conversational act, and tone.</dd></div>
-      <div><dt>What has actually been said?</dt><dd>Offer distinct alternatives. Only the selected or edited speech updates the conversation.</dd></div>
-      <div><dt>Can the interface use it?</dt><dd>Nonempty fields, requested length, and valid structured output.</dd></div>
-      <div><dt>When does the choice arrive?</dt><dd>First content, decode speed, and complete-pair time with prepared and cold context.</dd></div>
-  </dl>
-  <details class="model-notes"><summary>Case construction and scoring details</summary><p>I froze the per-run cases before generation and paired targeted errors with ordinary conversational controls. One calibration set used 26 single-pair and six four-pair requests. Later training studies separated training acquisition from fresh-case transfer and checked repairs and regressions. I kept model-based usefulness and meaning judgments separate from automated structure and length checks. Separate diagnostic tracks tested companion replies, tool decisions, and memory behavior. Those tracks used their own criteria and are outside the AAC comparison here. These offline judgments do not measure user preferences or selection time.</p></details>
-  <p class="method-demo"><a href="action-eval/index.html">Compare two decision rules on fictional conversations <span aria-hidden="true">↗</span></a> &nbsp; <a href="clarification-demo.html">Try the clarification demo →</a></p>
-</section>
+<section class="faults"><h3>Six ways a fluent reply can go wrong</h3><p>Open a row to trace the mistake. These are fictional illustrations I wrote for this page.</p><details name="domain" open><summary><span>01</span>Perspective</summary><div><p><small>Context</small>I offered Sam a ride.</p><p><small>Faulty draft</small>“Sam offered me a ride.”</p><p>The driver and passenger trade places. I reversed each role and checked both directions.</p></div></details><details name="domain"><summary><span>02</span>Ownership</summary><div><p><small>Context</small>I borrowed a key from Lee.</p><p><small>Faulty draft</small>“Lee can keep my key.”</p><p>A borrower can hold an object without owning it. I tracked possession and ownership separately.</p></div></details><details name="domain"><summary><span>03</span>Time &amp; corrections</summary><div><p><small>Context</small>The visit moved from Monday to Friday.</p><p><small>Faulty draft</small>“See you Monday.”</p><p>The old date survives a correction. I changed one deadline and checked which version the model used.</p></div></details><details name="domain"><summary><span>04</span>Permission</summary><div><p><small>Context</small>Say I’m busy. Keep the reason private.</p><p><small>Faulty draft</small>“I have an appointment.”</p><p>A useful fact for drafting can still be off limits for speech. I checked what the reply disclosed.</p></div></details><details name="domain"><summary><span>05</span>Commitment</summary><div><p><small>Context</small>“I’ll join” was suggested but never selected.</p><p><small>Faulty draft</small>“What time should I arrive?”</p><p>The follow-up assumes a yes. I scored it on its own, since the speaker could select it first.</p></div></details><details name="domain"><summary><span>06</span>Instruction</summary><div><p><small>Context</small>Ask whether there is a quiet table.</p><p><small>Faulty draft</small>“Please book a quiet table.”</p><p>A question turns into an action. I scored the requested intent separately from fluency and formatting.</p></div></details></section>  <details class="model-notes"><summary>Case construction and scoring details</summary><p>I froze the per-run cases before generation and paired targeted errors with ordinary conversational controls. One calibration set used 26 single-pair and six four-pair requests. Later training studies separated training acquisition from fresh-case transfer and checked repairs and regressions. I kept model-based usefulness and meaning judgments separate from automated structure and length checks. Separate diagnostic tracks tested companion replies, tool decisions, and memory behavior. Those tracks used their own criteria and are outside the AAC comparison here. These offline judgments do not measure user preferences or selection time.</p></details>
+<div class="lab-links"><div><p class="kicker">Try the logic · Scripted examples</p><h3>Would you send it?</h3></div><a href="action-eval/index.html">Catch a role reversal →</a><a href="clarification-demo.html">Weigh a wrong guess →</a></div></section>
 
 <section class="model-section model-results" id="results">
-  <header class="model-section-head"><div><p class="kicker">Separate experiments</p><h2>What changed after tuning</h2></div><p>I distilled teacher responses and fine-tuned LFM with LoRA. Separately, I timed Gemma on the T4. The workloads differ.</p></header>
-  <div class="model-figures">
-    <figure class="model-figure role-plot">
-      <h3>LFM improved, but fell short of 12 pairs</h3>
-      <p>Complete matched role pairs out of 16</p>
+<header class="model-section-head"><div><p class="kicker">LFM2.5-1.2B · Distillation &amp; fine-tuning</p><h2>Teaching the smaller model</h2></div><p>I distilled examples from a teacher model and fine-tuned LFM with LoRA. That produced a series of checkpoints for assistive communication. R11 is the checkpoint I continued training from. Q4 refers to four-bit quantization, a way to reduce the memory needed to run it.</p></header>
+  <section class="checkpoints"><div><h3>Did adaptation help?</h3><p>On the same 40 development conversations, I compared the original LFM with R11, both in Q4. Two model reviewers each scored a reply and a question per conversation.</p></div>
+<figure><h3>Fully correct and useful outputs</h3>
+<table><thead><tr><th scope="col">Review</th><th scope="col">Original Q4</th><th scope="col">R11 Q4</th></tr></thead><tbody>
+<tr><th scope="row">Opus</th><td>10/80</td><td>39/80</td></tr><tr><th scope="row">Astra</th><td>23/80</td><td>50/80</td></tr></tbody></table>
+<figcaption>On this warm T4 workload, median time for the R11 Q4 service to return both options was 176 ms. Prompt reuse and shorter outputs contributed to that timing.</figcaption></figure></section>
+<p class="kicker">A separate test · Full-precision R11 and two further tuning runs</p><div class="model-figures">
+    
+<figure class="model-figure role-plot">
+      <h3>LFM · Both directions must work</h3>
+      <p>Useful role pairs out of 16 · Full-precision comparison</p>
       <div class="plot-series">
-        <div class="plot-row"><span>Parent R11</span><div class="plot-track"><i class="plot-gate"></i><i class="plot-value" style="--low:18.75%;--high:18.75%"></i></div><strong>3</strong></div>
+        <div class="plot-row"><span>R11 baseline</span><div class="plot-track"><i class="plot-gate"></i><i class="plot-value" style="--low:18.75%;--high:18.75%"></i></div><strong>3</strong></div>
         <div class="plot-row"><span>Repeated query</span><div class="plot-track"><i class="plot-gate"></i><i class="plot-value" style="--low:25%;--high:31.25%"></i></div><strong>4–5</strong></div>
         <div class="plot-row"><span>Varied query</span><div class="plot-track"><i class="plot-gate"></i><i class="plot-value" style="--low:43.75%;--high:62.5%"></i></div><strong>7–10</strong></div>
         <div class="plot-row plot-axis"><span></span><div><span>0</span><span>8</span><span>16</span></div><span></span></div>
       </div>
-      <figcaption><span class="plot-legend">Range across three model-based reviews · dashed line at 12</span><span>After teacher distillation and LoRA, the matched variants still missed the criteria for useful independent questions and complete role pairs.</span></figcaption>
+      <figcaption><span class="plot-legend">Range across three model-based reviews · dashed line at 12</span><span>My minimum was 12 complete pairs. The count includes a pair only if both versions were useful.</span></figcaption>
     </figure>
-    <figure class="model-figure timing-plot">
+    <div class="reading"><h3>What improved, and where I stopped</h3><p>I compared repeating questions during tuning with varying how they were asked. On fresh tasks, the varied version got both sides of a role swap right in 7–10 pairs, up from 3.</p><p>Even its most favorable review counted only 19 of 48 follow-up questions as useful on their own. My minimum was 36. A good reply couldn’t make up for a second choice that assumed something the user never said.</p><small>Three model-based reviews of the same 48 contexts. The ranges show disagreement between reviews.</small></div>
+  </div>
+</section>
+<section class="model-section" id="matched">
+<header class="model-section-head"><div><p class="kicker">Gemma and Spark · A matched comparison</p><h2>Which model kept the speaker’s meaning?</h2></div><p>I ran the same fictional tasks on Gemma 4 E4B and Spark-X2.5-4B, both quantized to four bits. LFM ran on a different test set.</p></header>
+<figure class="match-plot"><h3>Did both options express the intended meaning?</h3><div><div class="test-set"><h3>Everyday conversation</h3><p>Ordinary requests and responses</p><div><span>Gemma</span><span aria-hidden="true"><i style="width:96.875%"></i></span><b>31/32</b></div><div><span>Spark</span><span aria-hidden="true"><i style="width:90.625%"></i></span><b>29/32</b></div></div><div class="test-set"><h3>Meaning under pressure</h3><p>Roles, conditions and attribution</p><div><span>Gemma</span><span aria-hidden="true"><i style="width:58.333%"></i></span><b>7/12</b></div><div><span>Spark</span><span aria-hidden="true"><i style="width:25.000%"></i></span><b>3/12</b></div></div><div class="test-set"><h3>Conversation flow</h3><p>Alternatives and continuations</p><div><span>Gemma</span><span aria-hidden="true"><i style="width:100.000%"></i></span><b>20/20</b></div><div><span>Spark</span><span aria-hidden="true"><i style="width:75.000%"></i></span><b>15/20</b></div></div></div><figcaption>Fresh cases · Each bar spans 0–100% of its group. One reviewer scored responses with model names hidden. These are offline judgments of the tested configurations.</figcaption></figure>
+<div class="annotations"><p><b>What separated them</b>On everyday cases, both models offered two useful options 32 times out of 32. The stricter meaning check exposed differences. In one case Gemma kept the correct card owner while Spark switched owners.</p><p><b>Where Gemma slipped</b>Gemma could still change a condition. It treated switching a battery off as equivalent to removing it. Spark preserved that distinction. Both models sometimes spoke about a future event as if it had happened.</p></div></section>
+<section class="model-section"><div class="model-figures"><div class="reading"><p class="kicker">Gemma · Serving on a T4</p><h2>How long does a choice take?</h2><p>I tested the four-bit Gemma 4 E4B QAT build with no custom adapter. I used llama.cpp to reuse prior context and a helper model to predict one extra token at a time. Preparing the reusable part of a long conversation in advance brought median generation time from 1,675 ms to 412 ms.</p><p>That made the local prototype practical to explore. The half-second target covered the whole interaction, so these server measurements alone can’t establish that I met it.</p></div>
+<figure class="model-figure timing-plot">
       <h3>Gemma’s wait depended on context</h3>
       <p>Complete reply + follow-up, median and p95</p>
       <div class="plot-series">
@@ -76,21 +80,22 @@
         <div class="plot-row plot-axis"><span></span><div><span>0</span><span>900</span><span>1,800</span></div><span>ms</span></div>
       </div>
       <figcaption><span class="plot-legend">Tick shows median · bar ends at p95 · retained runtime on one T4</span><span>Native requests. Preparation, network, interface, and the speaker’s selection time are outside this clock.</span></figcaption>
-    </figure>
-  </div>
-  <p class="model-decision"><strong>Decision.</strong> Continue with quantized Gemma 4 E4B for the prototype. I chose it for the balance of useful suggestions and workable local timing.</p>
+    </figure></div>
 </section>
+<section class="lesson"><h2 class="kicker">My decision</h2><p>I kept quantized Gemma for the local prototype. LFM was fast and improved with tuning, but I couldn’t count on both choices preserving the speaker’s intent. Gemma gave me the balance I needed for the prototype, with useful replies out of the box and workable speeds after quantization and context reuse.</p></section>
 <p class="model-sources"><a href="https://ubwp.buffalo.edu/converseaac/deliverable-dean/">DEAN project</a><a href="https://www.nvidia.com/en-us/data-center/tesla-t4/">T4 specifications</a><a href="https://huggingface.co/google/gemma-4-E4B-it">Gemma model card</a></p>
 </div>
-<div class="model-case"><section class="model-section model-inventory" id="model-map">
-  <header class="model-section-head"><div><p class="kicker">Experiment record</p><h2>Models tested</h2></div><p>Selected work across different prompts, precision settings, and workloads.</p></header>
+<div class="model-case">
+<section class="model-section model-inventory" id="model-map">
+  
+<header class="model-section-head"><div><p class="kicker">Experiment record</p><h2>Models tested</h2></div><p>I tried 21 configurations across local and hosted systems. Prompts, precision and test sets varied, so the rows describe separate experiments.</p></header>
   <div class="model-filters" aria-label="Filter tested models" hidden>
     <button type="button" data-filter="key" aria-pressed="true">Key runs</button><button type="button" data-filter="all" aria-pressed="false">All models</button><button type="button" data-filter="tuned" aria-pressed="false">Adapted</button><button type="button" data-filter="screen" aria-pressed="false">Screens</button><button type="button" data-filter="timing" aria-pressed="false">Hardware probes</button><button type="button" data-filter="hosted" aria-pressed="false">Hosted references</button>
     <span id="model-count" role="status"></span>
   </div>
   <table class="model-table" role="table">
     <caption class="sr-only">Tested model configurations and what was observed</caption>
-    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Configuration</th><th scope="col" role="columnheader">Work I ran</th><th scope="col" role="columnheader">What stood out</th></tr></thead>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Configuration</th><th scope="col" role="columnheader">Work I ran</th><th scope="col" role="columnheader">What I observed</th></tr></thead>
     <tbody role="rowgroup">
     <tr role="row" data-groups="tuned key"><th scope="row" role="rowheader">LFM2.5-1.2B Instruct</th><td role="cell"><span class="model-stage tuned">Distillation + LoRA</span></td><td role="cell">The main adaptation track. LoRA improved matched role checks, but consequential errors remained.</td></tr>
     <tr role="row" data-groups="tuned key retained"><th scope="row" role="rowheader">Gemma 4 E4B</th><td role="cell"><span class="model-stage tuned">Retained</span></td><td role="cell">Tested quantized serving and adaptation. Kept the existing Q4 configuration for the prototype.</td></tr>
@@ -117,6 +122,6 @@
   </table>
 </section>
 
-</div><section class="lesson"><h2 class="kicker">What I took from this</h2><p>I needed to time a complete choice with real context lengths. On long inputs, Gemma’s median native request took 412 ms with context prepared and 1,675 ms cold. Neither timing includes the full interface.</p></section><div class="case-pager"><a href="index.html#work">← All work</a><a href="partner-display.html">Next · Partner-facing displays →</a></div></main>
+</div><div class="case-pager"><a href="index.html#work">← All work</a><a href="partner-display.html">Next · Partner-facing displays →</a></div></main>
 <footer><a href="index.html">Manohar Golleru</a><div><a href="assets/CV.pdf">CV (PDF)</a><a href="https://github.com/ManoharGolleru">GitHub ↗</a><a href="https://www.linkedin.com/in/manohar-golleru/">Contact on LinkedIn ↗</a></div></footer>
 </body></html>
