@@ -5,36 +5,14 @@
   --model-lavender: #eee8f7;
   --model-dark: #241c36;
   --model-lime: #e7efae;
-  padding-top: clamp(2rem, 5vw, 4.15rem);
+  padding-top: .25rem;
 }
-.model-heading, .model-section-head {
+.model-section-head {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: .8rem 1.7rem;
 }
-.model-heading h1 {
-  font-size: clamp(2.65rem, 5.25vw, 5.15rem);
-  line-height: .99;
-  margin: .5rem 0 .8rem;
-  text-wrap: balance;
-}
-.model-heading p:not(.kicker) {
-  color: var(--muted);
-  max-width: 59ch;
-  line-height: 1.52;
-}
-.model-jump {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: .9rem;
-  min-height: 44px;
-  color: var(--model-accent);
-  font-size: .86rem;
-  font-weight: 750;
-}
-.model-jump a { display: inline-flex; align-items: center; gap: .2rem; min-height: 44px; }
 .model-brief {
   display: grid;
   grid-template-columns: 1.4fr .86fr 1.05fr 1.1fr;
@@ -112,7 +90,7 @@
 .model-notes { border-bottom: 1px solid var(--model-line); margin-top: .8rem; color: var(--model-muted); }
 .model-notes summary { padding: .5rem 0; font-weight: 700; cursor: pointer; color: var(--model-accent); min-height: 44px; }
 .model-notes p { font-size: .88rem; margin-bottom: .65rem; max-width: 75ch; }
-.model-figures { display: grid; grid-template-columns: 1fr; gap: .92rem; }
+.model-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; }
 .model-figure { min-width: 0; border-top: 3px solid var(--model-accent); background: #f0ebf6; padding: .9rem .85rem .75rem; }
 .model-figure h3 { text-wrap: initial; font-size: clamp(1.25rem, 2.2vw, 2rem); }
 .model-figure>p { margin-top: .35rem; font-size: .78rem; color: var(--model-muted); }
@@ -140,7 +118,6 @@
 .model-decision { margin: 1rem 0 0; background: var(--model-lime); color: #282337; padding: .7rem .78rem; font-size: .87rem; }
 .model-sources { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.4rem; color: var(--model-accent); font-size: .82rem; }
 @media (max-width: 1080px) {
-  .model-heading { align-items: start; flex-wrap: wrap; }
   .model-figures { grid-template-columns: 1fr; }
   .model-figure { padding: 1rem; }
 }
@@ -153,8 +130,6 @@
 }
 @media (max-width: 580px) {
   .model-case { padding-top: 1.75rem; }
-  .model-heading { gap: .2rem; }
-  .model-heading p:not(.kicker) { font-size: .91rem; }
   .model-brief { margin: .8rem 0 1.55rem; }
   .model-table { display: block; }
   .model-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,11 +1,21 @@
-const trace = document.querySelector('#trace-choice');
-const traceResult = document.querySelector('#trace-result');
-trace.addEventListener('change', ({ target }) => {
-  const confirmed = target.value === 'confirmed' ? 'cover Friday' : null;
-  const result = globalThis.ActionEval.checkContext({ confirmed }, { commitment: 'cover Friday' });
-  const canSpeak = result.decision === 'forward';
-  traceResult.querySelector('strong').textContent = canSpeak ? 'Ready to speak' : 'Hold the draft';
-  traceResult.querySelector('span').textContent = canSpeak
-    ? 'The speaker confirmed the commitment and can choose to say it.'
-    : 'The speaker has seen the suggestion and has yet to authorize it.';
+const draft = document.querySelector('#draft');
+const confirmReply = document.querySelector('#confirm');
+const feedback = document.querySelector('#feedback');
+function edit() {
+  confirmReply.disabled = !draft.value.trim();
+  feedback.textContent = draft.value.trim() ? 'Draft only. You can still change it.' : 'No reply confirmed.';
+}
+function replaceDraft(text) {
+  draft.value = text;
+  edit();
+  draft.focus();
+}
+document.querySelectorAll('#replies button').forEach(button => {
+  button.addEventListener('click', () => replaceDraft(button.textContent));
 });
+draft.addEventListener('input', edit);
+confirmReply.addEventListener('click', () => {
+  feedback.textContent = 'Confirmed reply — “' + draft.value.trim() + '”';
+});
+document.querySelector('#clear').addEventListener('click', () => replaceDraft(''));
+edit();
