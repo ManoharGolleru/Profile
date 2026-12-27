@@ -1,21 +1,21 @@
 const moments = {
   compose: {
-    name: 'Compose',
+    name: 'Compose', typed: 'Turn', mirrored: 'Turn',
     quote: '“Where do I turn after the bridge?”',
     speakerOnly: 'The partner sees the speaker working and waits for the device to speak.',
-    shared: 'The partner sees “Turn…” while the speaker is still choosing the direction.'
+    shared: 'The display shows “Turn”. The next word is still private.'
   },
   respond: {
-    name: 'Respond',
+    name: 'Respond', typed: 'Turn ri', mirrored: 'Turn',
     quote: 'The speaker starts typing “right”.',
     speakerOnly: 'The partner waits to hear the full response.',
-    shared: 'The partner guesses “Left?” while the speaker is still composing.'
+    shared: 'The display still reads “Turn”. The partner guesses “Left?”'
   },
   confirm: {
-    name: 'Confirm',
-    quote: '“Turn right after the bridge.”',
+    name: 'Confirm', typed: 'Turn right.', mirrored: 'Turn right.',
+    quote: '“Turn right.”',
     speakerOnly: 'The partner marks the route after hearing the device speak.',
-    shared: 'The partner corrects the earlier guess after hearing the full reply.'
+    shared: 'The period releases “right” to the partner, who corrects the guess.'
   }
 };
 
@@ -98,13 +98,16 @@ function drawMap(stage) {
 }
 
 function renderStory(stage) {
-  const { name, quote, speakerOnly, shared } = moments[stage];
+  const { name, quote, speakerOnly, shared, typed, mirrored } = moments[stage];
   document.querySelector('#story-stage').dataset.stage = stage;
   document.querySelector('#story-prompt').textContent = quote;
   document.querySelector('#story-private').textContent = speakerOnly;
   document.querySelector('#story-visible').textContent = shared;
   document.querySelector('#story-status').textContent =
-    `${name}. ${quote} Speaker display only. ${speakerOnly} Partner display added. ${shared}`;
+    `${name}. ${quote} Speaker display reads ${typed}. Partner display reads ${mirrored}. Speaker display only. ${speakerOnly} Partner display added. ${shared}`;
+  document.querySelector('#typed').textContent = typed;
+  document.querySelector('#mirrored').textContent = mirrored;
+  storyNext.textContent = stage === 'confirm' ? 'Start again' : 'Next moment';
   drawMap(stage);
 }
 

@@ -51,7 +51,9 @@ function render() {
 function sample(name) {
   upload.value = '';
   clearSource(name);
-  if (name === 'Ring') {
+  if (name === 'Triangle') {
+    pen.fill(new Path2D('M200 38 L364 360 L36 360 Z'));
+  } else if (name === 'Ring') {
     pen.beginPath();
     pen.arc(200,200,139,0,Math.PI*2);
     pen.lineWidth=44;
@@ -84,7 +86,7 @@ upload.onchange = async () => {
     statusLine.textContent = 'This image could not be opened. Try a different PNG or JPEG.';
   }
 };
-sample('Plane');
+sample('Triangle');
 
 const guides = document.querySelector('#guides');
 guides.addEventListener('click', () => {

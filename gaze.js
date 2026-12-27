@@ -2,7 +2,11 @@ const samples = [[78,144],[120,130],[106,108],[130,93],[147,118],[133,124],[197,
 const plot = document.querySelector('#samples');
 const pathButton = document.querySelector('#path');
 const heatButton = document.querySelector('#heat');
+const slider = document.querySelector('#sample-count');
+const sampleNumber = document.querySelector('#sample-number');
 function drawTrace(heat) {
+  const points = samples.slice(0, Number(slider.value));
+  sampleNumber.textContent = points.length + ' / ' + samples.length;
   plot.replaceChildren();
   function mark(tag, attrs) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -10,18 +14,23 @@ function drawTrace(heat) {
     plot.append(node);
     return node;
   }
-  if (!heat) mark('polyline', {points:samples.join(' '), fill:'none',stroke:'#bbefe3','stroke-width':2});
-  for (const [cx,cy] of samples) mark('circle', {cx, cy, r:heat ? 68 : 6, fill:heat ? 'url(#spot)' : '#ffae75'});
+  if (!heat) mark('polyline', {points:points.join(' '), fill:'none',stroke:'#bbefe3','stroke-width':2});
+  for (const [cx,cy] of points) mark('circle', {cx, cy, r:heat ? 68 : 6, fill:heat ? 'url(#spot)' : '#ffae75'});
   if (!heat) {
-    mark('text', {x:46,y:174,fill:'white','font-size':19}).textContent='Start';
-    mark('text', {x:95,y:73,fill:'white','font-size':19}).textContent='End';
+    const [x,y] = points[points.length - 1];
+    mark('circle', {cx:x,cy:y,r:11,fill:'none',stroke:'white','stroke-width':2});
+    mark('text', {x:46,y:176,fill:'white','font-size':19}).textContent='Start';
+    mark('text', {x:x+14,y:y-15,fill:'white','font-size':19}).textContent=String(points.length);
   }
   pathButton.setAttribute('aria-pressed', !heat);
   heatButton.setAttribute('aria-pressed', heat);
-  document.querySelector('#explain').textContent = heat
-    ? 'The same samples form two clusters. Their order is no longer visible.'
-    : 'The gaze starts on the left, moves right, then returns left.';
+  const order = points.length <= 7 ? 'The trace begins on the left.' : points.length < 15 ? 'The trace moves to the right.' : 'The gaze moves right, then returns left.';
+  const density = points.length <= 7 ? 'The visible samples are on the left.' : 'Two clusters are visible. Their order is lost.';
+  const description = heat ? density : order;
+  document.querySelector('#explain').textContent = description;
+  document.querySelector('#trace').setAttribute('aria-label', 'Fictional gaze samples. ' + description);
 }
+slider.oninput = () => drawTrace(heatButton.getAttribute('aria-pressed') === 'true');
 pathButton.onclick = () => drawTrace(false);
 heatButton.onclick = () => drawTrace(true);
 drawTrace(false);
