@@ -7,8 +7,8 @@
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=05cba6bc1f">
 <link rel="stylesheet" href="case-series.css">
 <script defer src="navigation.js"></script>
-<script defer src="gaze.js?v=1f64528043"></script>
-<link rel="stylesheet" href="story.css?v=a35909387b">
+<script defer src="gaze.js?v=5cadc2b27d"></script>
+<link rel="stylesheet" href="story.css?v=32e0104d96">
 </head>
 <body class="case gaze">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,20 +18,22 @@
 <main id="main" tabindex="-1">
 <header class="opener">
 <div><p class="kicker"><a href="index.html#work">Work</a> / 04 &nbsp; Surgical gaze</p>
-<h1>Where did they look? <em>What did they see?</em></h1><p class="lead">I built a web app to visualize eye movements. A gaze trace can locate a glance. To understand what surgeons recognized, our team also studied how they described a surgical scene.</p>
+<h1>Where did they look? <em>What did they see?</em></h1><p class="lead">I built a web app to visualize eye movements. A heatmap shows where someone looked. To understand what surgeons recognized, our team asked them to describe the scene in their own words.</p>
 <a class="first-action" href="#pilot">Inspect the pilot task <span aria-hidden="true">↓</span></a></div>
 <figure class="exhibit gaze-plot" id="gaze-demo">
-<div class="trace-choice"><p class="kicker">Fictional samples</p><div role="group" aria-label="Gaze view"><button aria-pressed="true" id="path">Sequence</button><button aria-pressed="false" id="heat">Heatmap</button></div></div>
+<div class="trace-choice"><p class="kicker">Method demo · Fictional samples</p><div role="group" aria-label="Gaze view"><button aria-pressed="true" id="path">Sequence</button><button aria-pressed="false" id="heat">Heatmap</button></div></div>
 <svg viewBox="0 0 540 340" role="img" aria-label="A fictional example with two gaze clusters" id="trace"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#335557" fill="none"/></pattern><radialGradient id="spot"><stop stop-color="#ffdb70"/><stop offset=".4" stop-color="#fe8259" stop-opacity=".55"/><stop offset="1" stop-color="#f25496" stop-opacity="0"/></radialGradient></defs><rect width="540" height="340" fill="#102e34"/><rect width="540" height="340" fill="url(#grid)"/><g id="samples"></g></svg>
 <label class="scrub" for="sample-count">Samples <input id="sample-count" type="range" min="1" max="17" value="17"><output for="sample-count" id="sample-number">17 / 17</output></label>
-<figcaption><strong id="explain" role="status"></strong> Move the slider to replay the same 17 samples in either view.</figcaption></figure></header>
+<figcaption><strong id="explain" role="status"></strong> Try the heatmap, then rewind. Can you tell which region drew the first glance? This example uses invented points.</figcaption></figure></header>
 <dl class="credits">
-<div><dt>My role</dt><dd>Web app developer, data collection and research coauthor</dd></div>
+<div><dt>My role</dt><dd>I built the gaze visualization app and helped collect data for two separate papers.</dd></div>
 <div><dt>Tools &amp; methods</dt><dd>Eye tracking, heatmaps and video prompts</dd></div>
-<div><dt>What I learned</dt><dd>The two groups described different uses for AI guidance. <a href="#studies">Read what surgeons wanted.</a></dd></div>
+<div><dt>Team studies · 71 surgeons</dt><dd>Attendings emphasized decision support. Residents emphasized visualization. <a href="#studies">Read what surgeons wanted.</a></dd></div>
 </dl>
 <nav class="jump" aria-label="In this project"><a href="#tool">App design <span aria-hidden="true">↓</span></a><a href="#studies">Study findings <span aria-hidden="true">↓</span></a><a href="#papers">Research <span aria-hidden="true">↓</span></a></nav>
-<section id="tool" class="chapter"><div><p class="kicker">01 / Web app</p><h2>A heatmap loses the order of a glance.</h2></div><div><p>A viewer can look left, check a second region, then return to the first. A single heatmap collapses that sequence. I built a web application to process real-time eye-tracking data and compare where novice and expert viewers concentrated their gaze.</p><ol class="steps"><li><h3>Capture the sequence</h3><p>Read time-ordered gaze coordinates from the eye tracker.</p></li><li><h3>Build a heatmap</h3><p>Aggregate nearby samples to show which regions drew sustained or repeated attention.</p></li><li><h3>Compare views</h3><p>Inspect differences in concentration across viewers. A dense cluster alone cannot explain what someone recognized.</p></li></ol></div></section>
+<section id="tool" class="chapter"><div><p class="kicker">01 / Web app</p><h2>A heatmap loses the order of a glance.</h2>
+<figure class="same-points"><div><svg viewBox="0 0 540 340" role="img" aria-label="Synthetic gaze trace connecting two regions in order"><g id="static-order"></g></svg><svg viewBox="0 0 540 340" role="img" aria-label="The same synthetic points form two heatmap clusters"><g id="static-density"></g></svg></div>
+<figcaption>Same 17 fictional points, shown in sequence and by density. Only the trace shows the return to the first region. <a href="#gaze-demo">Replay the sequence ↑</a></figcaption></figure></div><div><p>A viewer can look left, check a second region, then return to the first. A single heatmap collapses that sequence. I built a web application to process real-time eye-tracking data and compare where novice and expert viewers concentrated their gaze.</p><ol class="steps"><li><h3>Capture the sequence</h3><p>Read time-ordered gaze coordinates from the eye tracker.</p></li><li><h3>Build a heatmap</h3><p>Aggregate nearby samples to show which regions drew sustained or repeated attention.</p></li><li><h3>Compare views</h3><p>Inspect differences in concentration across viewers. A dense cluster alone cannot explain what someone recognized.</p></li></ol></div></section>
 <section class="plate surgical" id="pilot"><p class="kicker">Pilot task · Original still</p><h2>What did the viewer recognize?</h2>
 <p>In a separate perception task, the video paused on a fluorescence image. The viewer named three landmarks. Open the frame to compare the full scene with the letters used in the question.</p>
 <details><summary>View annotated surgical image <span>Contains laparoscopic imagery</span></summary>
@@ -39,7 +41,7 @@
 <figure><div class="zoom"><img loading="lazy" src="assets/fluorescence.jpg" width="1060" height="594" alt="Magnified region with labels A, B and C arranged diagonally from lower left to upper right"></div><figcaption><b>02</b> Magnified labels from the same frame</figcaption></figure></div>
 <p>The letters belong to the original prompt. The outline and enlarged view are reading aids. No gaze measurements or participant responses appear here.</p></details>
 <p><a href="https://github.com/ManoharGolleru/Perception_Pilot/blob/main/videos.json">View the pilot’s clip and question pairings ↗</a></p></section>
-<section id="studies" class="chapter"><div><p class="kicker">02 / Two journal articles</p><h2>How surgeons described the scene.</h2></div><div><p>A gaze point tells us where someone looked. Both papers report on 71 surgeons who watched clips of laparoscopic gallbladder surgery. Each study included 38 attendings and 33 residents.</p>
+<section id="studies" class="chapter"><div><p class="kicker">02 / Team research · Two journal articles</p><h2>How surgeons described the scene.</h2></div><div><p>A gaze point tells us where someone looked. Both papers report on 71 surgeons who watched clips of laparoscopic gallbladder surgery. Each study included 38 attendings and 33 residents.</p>
 <h3>How did they orient themselves?</h3><p>Under white light, attendings more often described identifying critical structures. Residents more often described the procedural step. With indocyanine green fluorescence, both groups emphasized cues from the fluorescence image. <a href="https://pubmed.ncbi.nlm.nih.gov/42085765/">Read the orientation study ↗</a></p>
 <h3>When would guidance help?</h3><p>Surgeons described different uses for AI gaze guidance. Attendings emphasized decision support and feedback. Residents emphasized visualization and training. Surgeons also raised the risk of distraction.</p>
 <figure class="study-chart"><h3>Positive views of AI gaze guidance</h3><div class="study-bars"><div class="study-bar"><span>Attendings · 38</span><div class="study-track"><i style="--fill:92%"></i></div><strong>92%</strong></div><div class="study-bar"><span>Residents · 33</span><div class="study-track"><i style="--fill:82%"></i></div><strong>82%</strong></div></div><figcaption>Share of each group expressing a positive view, on a 0–100% scale. This measures perceptions. Clinical performance was outside the study. <a href="https://pubmed.ncbi.nlm.nih.gov/42115373/">Published results ↗</a></figcaption></figure></div></section>

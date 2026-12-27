@@ -7,8 +7,8 @@
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=05cba6bc1f">
 <link rel="stylesheet" href="case-series.css">
 <script defer src="navigation.js"></script>
-<script defer src="formation.js?v=43f1409510"></script>
-<link rel="stylesheet" href="story.css?v=a35909387b">
+<script defer src="formation.js?v=52029e75f3"></script>
+<link rel="stylesheet" href="story.css?v=32e0104d96">
 </head>
 <body class="case flight">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,18 +18,20 @@
 <main id="main" tabindex="-1">
 <header class="opener">
 <div><p class="kicker"><a href="index.html#work">Work</a> / 06 &nbsp; Image to formation</p>
-<h1>A flight plan <em>from a drawing.</em></h1><p class="lead">I wanted to change a drone formation by changing a picture. I wrote a tool that finds positions in an image and sends simulated aircraft to them.</p>
+<h1>A flight plan <em>from a drawing.</em></h1><p class="lead">I wrote a tool that turns a drawing into flight positions. In a PX4 and Gazebo simulation, three aircraft flew to the corners of my triangle.</p>
 <a class="first-action" href="#formation">Try an image <span aria-hidden="true">↓</span></a></div>
 <div class="exhibit mission-proof" id="drone-fig"><div class="film"><figure><img src="assets/triangle.png" width="238" height="212" alt="Black outline of a triangle"><figcaption><b>01</b> Source image</figcaption></figure>
 <figure><img src="assets/vertices.png" width="238" height="212" alt="Three red points selected at the triangle’s corners"><figcaption><b>02</b> OpenCV vertices</figcaption></figure>
 <figure class="gazebo"><svg viewBox="0 0 581 332" role="img" aria-label="Three drones in Gazebo at the vertices of a triangular formation"><image href="assets/gazebo.png" width="581" height="797" y="-98"/>
 <g id="overlay" fill="none" stroke="#2a3ba3" stroke-width="2"><path d="M299 69L197 282H394Z" stroke-dasharray="6 6" opacity=".58"/><g stroke="white" stroke-width="6"><circle cx="299" cy="69" r="21"/><circle cx="197" cy="282" r="21"/><circle cx="394" cy="282" r="21"/></g><circle cx="299" cy="69" r="21"/><circle cx="197" cy="282" r="21"/><circle cx="394" cy="282" r="21"/></g></svg>
 <figcaption><span><b>03</b> Gazebo simulation</span><button id="guides" aria-pressed="true" aria-controls="overlay">Position guides</button></figcaption></figure></div>
-<p>Switch off the position guides to inspect the original Gazebo frame.</p></div></header>
+<details class="recording"><summary>Watch my PX4 flight in Gazebo <small>Simulation · YouTube</small></summary>
+<template><iframe title="PX4 SITL on Gazebo without ROS by Manohar Golleru" src="https://www.youtube-nocookie.com/embed/djIwRS4VLt8?rel=0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
+<p><a href="https://www.youtube.com/watch?v=djIwRS4VLt8">Open the original recording on YouTube ↗</a></p></details></div></header>
 <dl class="credits">
-<div><dt>My role</dt><dd>Image processing, mission interface and simulation</dd></div>
+<div><dt>My role</dt><dd>I connected OpenCV’s contour detection to a Flask mission interface and controlled simulated aircraft with MAVSDK.</dd></div>
 <div><dt>Tools &amp; methods</dt><dd>Python, OpenCV, Flask, MAVSDK, PX4 and Gazebo</dd></div>
-<div><dt>What I learned</dt><dd>Three corners were enough to preserve the shape. <a href="https://www.youtube.com/watch?v=djIwRS4VLt8">Watch the simulation ↗</a></dd></div>
+<div><dt>What I learned</dt><dd>Three corners preserved the triangle. Sampling the entire outline would have required many more aircraft.</dd></div>
 </dl>
 <nav class="jump" aria-label="In this project"><a href="#drone">From pixels to waypoints <span aria-hidden="true">↓</span></a></nav>
 <section id="drone" class="chapter"><div><p class="kicker">Engineering · Simulation</p><h2>From pixels to waypoints.</h2></div><div><p>Manually entering a position for every drone makes it hard to try a new shape. I wanted to change the formation by changing an image.</p><ol class="steps"><li><h3>Read the image</h3><p>I converted the picture to grayscale, blurred it and used adaptive thresholding to isolate the outline. OpenCV traced its outside edge. Simplifying that contour gave me three corners.</p></li><li><h3>Set up the mission</h3><p>In my Flask interface, I mapped the points into formation positions and used MAVSDK to control the simulated drones.</p></li><li><h3>Run the formation</h3><p>I used PX4 software-in-the-loop with Gazebo. Three simulated aircraft took the three corner positions. For a curved outline, the code can sample points along the contour instead.</p></li></ol><p><a href="https://github.com/ManoharGolleru/spring2025/tree/main/Class%20Project">Project files and setup ↗</a> · <a href="https://github.com/ManoharGolleru/spring2025/blob/main/Class%20Project/main.py#L196-L302">Image processing code ↗</a></p><p><a class="primary" href="https://www.youtube.com/watch?v=djIwRS4VLt8">Watch my PX4/Gazebo recording ↗</a></p></div></section>

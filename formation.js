@@ -94,3 +94,10 @@ guides.addEventListener('click', () => {
   guides.setAttribute('aria-pressed', show);
   document.querySelector('#overlay').setAttribute('visibility', show ? 'visible' : 'hidden');
 });
+
+const recording = document.querySelector('.recording');
+recording.addEventListener('toggle', () => {
+  const template = recording.querySelector('template');
+  if (recording.open) template.after(template.content.cloneNode(true));
+  else recording.querySelector('iframe')?.remove();
+});

@@ -4,14 +4,14 @@ const pathButton = document.querySelector('#path');
 const heatButton = document.querySelector('#heat');
 const slider = document.querySelector('#sample-count');
 const sampleNumber = document.querySelector('#sample-number');
-function drawTrace(heat) {
-  const points = samples.slice(0, Number(slider.value));
-  sampleNumber.textContent = points.length + ' / ' + samples.length;
-  plot.replaceChildren();
+function drawTrace(heat, target = plot) {
+  const points = target === plot ? samples.slice(0, Number(slider.value)) : samples;
+  if (target === plot) sampleNumber.textContent = points.length + ' / ' + samples.length;
+  target.replaceChildren();
   function mark(tag, attrs) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-    plot.append(node);
+    target.append(node);
     return node;
   }
   if (!heat) mark('polyline', {points:points.join(' '), fill:'none',stroke:'#bbefe3','stroke-width':2});
@@ -22,6 +22,7 @@ function drawTrace(heat) {
     mark('text', {x:46,y:176,fill:'white','font-size':19}).textContent='Start';
     mark('text', {x:x+14,y:y-15,fill:'white','font-size':19}).textContent=String(points.length);
   }
+  if (target !== plot) return;
   pathButton.setAttribute('aria-pressed', !heat);
   heatButton.setAttribute('aria-pressed', heat);
   const order = points.length <= 7 ? 'The trace begins on the left.' : points.length < 15 ? 'The trace moves to the right.' : 'The gaze moves right, then returns left.';
@@ -34,3 +35,6 @@ slider.oninput = () => drawTrace(heatButton.getAttribute('aria-pressed') === 'tr
 pathButton.onclick = () => drawTrace(false);
 heatButton.onclick = () => drawTrace(true);
 drawTrace(false);
+
+drawTrace(false, document.querySelector('#static-order'));
+drawTrace(true, document.querySelector('#static-density'));

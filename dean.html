@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="case-series.css">
 <script defer src="navigation.js"></script>
 <script defer src="dean-demo.js"></script>
-<link rel="stylesheet" href="story.css?v=a35909387b">
+<link rel="stylesheet" href="story.css?v=32e0104d96">
 </head>
 <body class="case dean">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,28 +22,41 @@
 <a class="first-action" href="#choice">Try a reply <span aria-hidden="true">↓</span></a></div>
 <figure class="exhibit board-proof">
 <div class="board-screen"><p>“Can you cover Friday?”</p>
-<img src="assets/dean-moves.png" width="960" height="425" alt="DEAN’s preset grid includes Yes, No, maybe and I think. The maybe key sits directly below Well."></div>
-<figcaption><b>Find “maybe” in the second row.</b> It buys time without promising a shift. Actual controls from the <a href="https://ubwp.buffalo.edu/converseaac/demo/">lab demo ↗</a> with an illustrative question above.</figcaption></figure></header>
+<div class="preset-image"><img src="assets/dean-moves.png" width="960" height="425" alt="DEAN’s preset grid. Yes and No flank Well, with maybe below it."></div>
+<fieldset class="switch"><legend class="sr-only">Highlight a preset and see what it communicates</legend>
+<label><input class="sr-only" name="move" type="radio" value="yes"><span>Yes</span></label>
+<label><input class="sr-only" name="move" type="radio" value="maybe" checked><span>Maybe</span></label>
+<label><input class="sr-only" name="move" type="radio" value="no"><span>No</span></label>
+</fieldset>
+<div class="move-note">
+<span class="yes">You’ve agreed to cover Friday. What if you’re only free after lunch?</span>
+<span class="maybe">You’ve taken a turn without committing. Now you can add when you’re free.</span>
+<span class="no">You’ve declined the shift. You can still suggest another day.</span>
+</div></div>
+<figcaption>Choose a reply to locate it on the <a href="https://ubwp.buffalo.edu/converseaac/demo/">actual DEAN board ↗</a>. The question and highlights illustrate a fictional exchange.</figcaption></figure></header>
 <dl class="credits">
-<div><dt>My role</dt><dd>Research assistant and developer, University at Buffalo</dd></div>
+<div><dt>My role</dt><dd>PhD research assistant and developer. I connected speech recognition, reply selection and voice output in OS-DPI.</dd></div>
 <div><dt>Tools &amp; methods</dt><dd>OS-DPI, Deepgram, language models and speech synthesis</dd></div>
-<div><dt>What I learned</dt><dd>Both speakers entered a turn sooner on average with a preset phrase than with an AI suggestion. <a href="#team-study">See the ten-session comparison.</a></dd></div>
+<div><dt>Team field study</dt><dd>Both speakers entered a turn sooner on average with a preset phrase than with an AI suggestion. <a href="#team-study">See the ten-session comparison.</a></dd></div>
 </dl>
 <nav class="jump" aria-label="In this project"><a href="#workflow">My contribution <span aria-hidden="true">↓</span></a><a href="#board">Live board <span aria-hidden="true">↓</span></a><a href="#team-study">Field study <span aria-hidden="true">↓</span></a><a href="#papers">Research <span aria-hidden="true">↓</span></a></nav>
 <section class="chapter" id="workflow"><div><p class="kicker">Project Converse · University at Buffalo</p><h2>A useful reply might be just two words.</h2></div>
 <div><p><a href="https://ubwp.buffalo.edu/converseaac/">Project Converse</a> studies how people who use augmentative and alternative communication (AAC) participate in face-to-face conversation. A quick “What time?” can keep the conversation open while the speaker decides whether to say yes.</p>
-<p>As a PhD research assistant and developer working with Dr. Jeff Higginbotham, I connected speech recognition, reply generation and voice output in OS-DPI. I built the browser interaction that lets a speaker move between preset phrases, generated suggestions and their own text.</p><p><a href="https://github.com/gbishop/OS-DPI/pull/34">View my contribution to OS-DPI ↗</a></p></div></section>
+<p>Working with my PI, Dr. Jeff Higginbotham, I built the browser interaction that lets the speaker move between preset phrases, generated suggestions and their own text.</p><p><a href="https://github.com/gbishop/OS-DPI/pull/34">View my contribution to OS-DPI ↗</a></p></div></section>
 <section class="exchange"><p class="kicker">Follow one turn · Fictional example</p>
 <ol><li><small>01 / Partner</small><strong>“Can you cover Friday?”</strong><p>Deepgram transcribes the question. The system combines it with conversation history and the speaker’s preferences.</p></li>
 <li><small>02 / Speaker</small><strong>“Maybe.”</strong><p>The speaker can use a preset phrase immediately. The language model also suggests more specific replies.</p></li>
 <li><small>03 / Decision</small><strong>“Only after lunch.”</strong><p>The speaker chooses or edits a reply before the device speaks it. A suggestion alone makes no commitment.</p></li></ol></section>
 <section id="choice" class="demo"><div><p class="kicker">Interactive example · Local only</p><h2>“Can you cover Friday?”</h2><p>You can only work after lunch. Pick a starting point and edit it until it says what you mean.</p><p>Fictional dialogue. This illustration stays in your browser and uses no microphone, model or voice service.</p></div>
-<div><div class="buttons" id="replies" role="group" aria-label="Reply suggestions"><button>Yes, I can.</button><button>What time?</button><button>Only after lunch.</button></div>
+<div><div class="buttons" id="replies" role="group" aria-label="Reply suggestions"><button>Maybe.</button><button>Yes, I can.</button><button>What time?</button><button>Only after lunch.</button></div>
 <label for="draft">Your draft</label><textarea rows="2" maxlength="240" id="draft" autocomplete="off" placeholder="Choose a reply or type here"></textarea>
-<div class="buttons"><button id="confirm" class="primary" disabled>Confirm reply</button><button id="clear">Clear</button></div><output id="feedback" role="status">No reply confirmed.</output></div></section><figure class="controls-close" id="board"><p class="kicker">Inside the working prototype</p><h2>Two ways to find a reply</h2><p>The arrows on the left browse generated options. The colored keys give direct access to familiar phrases. Keeping both available lets the speaker decide how long to wait.</p>
-<div class="board-detail"><div><img width="948" height="175" src="assets/dean-controls.jpg" alt="Brown previous and next arrows on the left of the board"><p><b>Browse Extensions</b>Step through the generated options.</p></div>
-<div><img width="948" height="175" src="assets/dean-controls.jpg" alt="Five preset buttons including I think, That reminds me, Yes, Well and No"><p><b>Choose a Move</b>Say something familiar without typing it from scratch.</p></div></div>
-<figcaption>Control detail from the <a href="https://ubwp.buffalo.edu/converseaac/demo/">Project Converse demo ↗</a>. On a phone, use the example above. The full board works best on a larger screen.</figcaption></figure>
+<div class="buttons"><button id="confirm" class="primary" disabled>Confirm reply</button><button id="clear">Clear</button></div><output id="feedback" role="status">No reply confirmed.</output></div></section><figure class="controls-close" id="board"><p class="kicker">Inside the working prototype</p><h2>Two ways to find a reply</h2><p>The speaker can start with a familiar phrase and browse suggestions when they’re ready for a more specific answer.</p>
+<div class="board-tour">
+<a href="assets/dean-board.png" aria-label="Enlarge the complete idle DEAN interface"><img loading="lazy" src="assets/dean-board.png" width="1920" height="960" alt="Full DEAN interface with suggestion arrows on the left, a grid of colored preset phrases and speech recognition at bottom right."><span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span></a>
+<ol><li><b>1 · Listen</b>The green ASR key controls speech recognition. In the Friday example, the partner asks about a shift.</li>
+<li><b>2 · Take a turn</b>The speaker can choose “maybe” while thinking about their availability.</li>
+<li><b>3 · Browse suggestions</b>The left arrows cycle through options. The speaker decides which words to use.</li></ol></div>
+<figcaption>Full board at rest from the <a href="https://ubwp.buffalo.edu/converseaac/demo/">Project Converse demo ↗</a>. Select the image to enlarge it. Numbered markers are annotations.</figcaption></figure>
 <details class="live-board"><summary>Open the University at Buffalo’s live DEAN board</summary>
 <p>The board can scroll horizontally and vertically. Use fictional details. For speech recognition, <a href="https://ubwp.buffalo.edu/converseaac/demo/">open the lab’s instructions ↗</a>.</p>
 <div tabindex="0" role="region" aria-label="DEAN board. Scroll horizontally on smaller screens."><iframe title="Official OS-DPI DEAN demo" loading="lazy" allow="microphone 'none'; camera 'none'" src="https://cadl.caset.buffalo.edu/cadl_osdpi/OS-DPI/?fetch=examples/updated/Demo.osdpi"></iframe></div>

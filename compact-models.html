@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="case-series.css"><link rel="stylesheet" href="compact-models.css">
 <script defer src="navigation.js"></script>
 <script defer src="model-inventory.js"></script>
-<link rel="stylesheet" href="story.css?v=a35909387b">
+<link rel="stylesheet" href="story.css?v=32e0104d96">
 </head>
 <body class="case models">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,9 +18,9 @@
 <main id="main" tabindex="-1">
 <header class="opener">
 <div><p class="kicker"><a href="index.html#work">Work</a> / 02 &nbsp; Compact language models</p>
-<h1>Which model could <em>keep up?</em></h1><p class="lead">DEAN uses personal context to suggest replies. To keep that context on a server we controlled, I spent two months testing 21 configurations and fine-tuning a small model for one T4 GPU.</p>
+<h1>Which model could <em>keep up?</em></h1><p class="lead">In DEAN, our communication aid, a reply has to arrive before the conversation moves on. To keep personal context on a server we controlled, I spent two months testing 21 configurations and tuning LFM for one T4 GPU.</p>
 <a class="first-action" href="#background">Why LFM <span aria-hidden="true">↓</span></a></div>
-<figure class="exhibit ink performance"><div class="panel"><p class="kicker">Blind AI review · Usable drafts out of 32</p><fieldset class="switch"><legend class="sr-only">Compare draft types</legend><label><input type="radio" name="slot" value="0" class="sr-only" checked><span>Follow-ups</span></label><label><input type="radio" name="slot" value="1" class="sr-only"><span>Replies</span></label></fieldset><div class="pane pane-0"><div class="rater"><b>Neon</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:18"></i><strong>18</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:27"></i><strong>27</strong></div></div><div class="rater"><b>Opus</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:17"></i><strong>17</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:26"></i><strong>26</strong></div></div></div><div class="pane pane-1"><div class="rater"><b>Neon</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:27"></i><strong>27</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:30"></i><strong>30</strong></div></div><div class="rater"><b>Opus</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:27"></i><strong>27</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:30"></i><strong>30</strong></div></div></div></div><figcaption><b>Each bright mark is one usable draft.</b> Both reviewers counted nine more usable follow-ups with Gemma, versus three more replies. R11 is my tuned LFM checkpoint. Both systems saw the same turns with different settings. <a href="#matched">See the test conditions.</a></figcaption></figure></header>
+<figure class="exhibit ink performance"><div class="panel"><p class="kicker">Two AI reviewers · Usable drafts out of 32 turns</p><fieldset class="switch"><legend class="sr-only">Compare draft types</legend><label><input type="radio" name="slot" value="0" class="sr-only" checked><span>Follow-ups</span></label><label><input type="radio" name="slot" value="1" class="sr-only"><span>Replies</span></label></fieldset><div class="pane pane-0"><div class="rater"><b>Neon</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:18"></i><strong>18</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:27"></i><strong>27</strong></div></div><div class="rater"><b>Opus</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:17"></i><strong>17</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:26"></i><strong>26</strong></div></div></div><div class="pane pane-1"><div class="rater"><b>Neon</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:27"></i><strong>27</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:30"></i><strong>30</strong></div></div><div class="rater"><b>Opus</b><div class="units"><span>LFM R11 Q8</span><i aria-hidden="true" style="--n:27"></i><strong>27</strong></div><div class="units"><span>Gemma Q4</span><i aria-hidden="true" style="--n:30"></i><strong>30</strong></div></div></div></div><figcaption><b>Each bright mark is one usable draft.</b> Both reviewers counted nine more usable follow-ups with Gemma, versus three more replies. I tuned LFM to create R11. The same 32 turns went to both systems. LFM targeted 10 words and Gemma targeted 12. <a href="#matched">See the test conditions.</a></figcaption></figure></header>
 <dl class="credits">
 <div><dt>My role</dt><dd>Evaluation design, distillation, fine-tuning and inference testing</dd></div>
 <div><dt>Tools &amp; methods</dt><dd>NVIDIA T4, LoRA, quantization and llama.cpp</dd></div>
@@ -31,10 +31,11 @@
 <p>In <a href="dean.html">DEAN</a>, a speaker can select a reply or just the follow-up question. Each option has to make sense if the other one is never spoken. I used Groq’s hosted service as a speed reference and aimed to show both options within half a second. The T4 had 16 GB of memory and about 320 GB/s of memory bandwidth.</p>
 <p>Gemma already wrote useful suggestions without custom tuning. LFM2.5-1.2B Instruct had a smaller footprint and the potential to respond faster. Could I teach it the conversational skills that made the larger model worth running?</p></div></section>
 <div class="model-case">
-<figure class="model-example" aria-label="Fictional matched role-swap test">
-  <div class="model-example-intro"><p class="kicker">One fact changes · Fictional example</p><h2>“Who returned the book?”</h2></div>
-  <div><span>Speaker returned it</span><strong>“<em>I</em> returned it.”</strong></div>
-  <div><span>Partner returned it</span><strong>“<em>You</em> returned it.”</strong></div>
+<figure class="model-example" aria-label="Illustrative test of whether a follow-up assumes an unspoken commitment">
+<div class="model-example-intro"><p class="kicker">Illustration · Handwritten example</p><h2>“Can you cover Friday?”</h2><p>The device suggested “Yes.” The speaker never selected it.</p></div>
+<div><span>Assumes a commitment</span><strong>“What time should I <em>arrive</em>?”</strong></div>
+<div><span>Leaves the decision open</span><strong>“What time is <em>the shift</em>?”</strong></div>
+<figcaption>Try saying just the question. A speaker can select either suggestion on its own, so I evaluated each one separately.</figcaption>
 </figure>
 
 <section class="model-section method-board" id="evaluation-design">
@@ -110,7 +111,7 @@
 <tr><th scope="row">Follow-ups /32</th><td>18</td><td>27</td><td>17</td><td>26</td></tr>
 <tr><th scope="row">All drafts /64</th><td>45</td><td>57</td><td>44</td><td>56</td></tr>
 </tbody></table></details>
-<details><summary>Second pass · Gemma’s default length</summary>
+<details><summary>Exploratory rerun · Same cases, Gemma’s default length</summary>
 <p>The first Gemma run used a 12-word target. I repeated it using the interface’s Natural setting, with no target word count. Reviewers rated these extra drafts after locking the original scores. The LFM column repeats the original judgments.</p>
 <table class="judge-counts"><caption class="sr-only">Usable choices for LFM R11 Q8 and Gemma 4 E4B Q4, Natural setting</caption><thead><tr><th scope="col">Reviewer</th><th scope="colgroup" colspan="2">Neon</th><th scope="colgroup" colspan="2">Opus</th></tr><tr><th scope="col">Usable choices</th><th scope="col">LFM</th><th scope="col">Gemma</th><th scope="col">LFM</th><th scope="col">Gemma</th></tr></thead><tbody><tr><th scope="row">Both usable /32</th><td>16</td><td>27</td><td>17</td><td>28</td></tr>
 <tr><th scope="row">At least one /32</th><td>29</td><td>32</td><td>27</td><td>32</td></tr>
